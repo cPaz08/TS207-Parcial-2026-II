@@ -1,0 +1,132 @@
+origen,etiqueta,archivos,decision
+color,Apple___Apple_scab,630,Incluida
+color,Apple___Black_rot,621,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Apple___Cedar_apple_rust,275,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Apple___healthy,1645,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Blueberry___healthy,1502,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Cherry_(including_sour)___Powdery_mildew,1052,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Cherry_(including_sour)___healthy,854,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,513,Incluida
+color,Corn_(maize)___Common_rust_,1192,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Corn_(maize)___Northern_Leaf_Blight,985,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Corn_(maize)___healthy,1162,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Grape___Black_rot,1180,Incluida
+color,Grape___Esca_(Black_Measles),1383,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Grape___Leaf_blight_(Isariopsis_Leaf_Spot),1076,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Grape___healthy,423,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Orange___Haunglongbing_(Citrus_greening),5507,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Peach___Bacterial_spot,2297,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Peach___healthy,360,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,"Pepper,_bell___Bacterial_spot",997,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,"Pepper,_bell___healthy",1478,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Potato___Early_blight,1000,Incluida
+color,Potato___Late_blight,1000,Incluida
+color,Potato___healthy,152,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Raspberry___healthy,371,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Soybean___healthy,5090,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Squash___Powdery_mildew,1835,Incluida
+color,Strawberry___Leaf_scorch,1109,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Strawberry___healthy,456,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Tomato___Bacterial_spot,2127,Incluida
+color,Tomato___Early_blight,1000,Incluida
+color,Tomato___Late_blight,1909,Incluida
+color,Tomato___Leaf_Mold,952,Incluida
+color,Tomato___Septoria_leaf_spot,1771,Incluida
+color,Tomato___Spider_mites Two-spotted_spider_mite,1676,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Tomato___Target_Spot,1404,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Tomato___Tomato_Yellow_Leaf_Curl_Virus,5357,Fuera de los 12 pares de diagnóstico explícito elegidos
+color,Tomato___Tomato_mosaic_virus,373,Incluida
+color,Tomato___healthy,1591,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Apple___Apple_scab,630,Incluida
+segmentada,Apple___Black_rot,621,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Apple___Cedar_apple_rust,275,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Apple___healthy,1645,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Blueberry___healthy,1502,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Cherry_(including_sour)___Powdery_mildew,1052,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Cherry_(including_sour)___healthy,854,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,513,Incluida
+segmentada,Corn_(maize)___Common_rust_,1192,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Corn_(maize)___Northern_Leaf_Blight,985,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Corn_(maize)___healthy,1162,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Grape___Black_rot,1180,Incluida
+segmentada,Grape___Esca_(Black_Measles),1384,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Grape___Leaf_blight_(Isariopsis_Leaf_Spot),1076,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Grape___healthy,423,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Orange___Haunglongbing_(Citrus_greening),5507,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Peach___Bacterial_spot,2297,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Peach___healthy,360,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,"Pepper,_bell___Bacterial_spot",997,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,"Pepper,_bell___healthy",1478,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Potato___Early_blight,1000,Incluida
+segmentada,Potato___Late_blight,1000,Incluida
+segmentada,Potato___healthy,152,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Raspberry___healthy,371,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Soybean___healthy,5090,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Squash___Powdery_mildew,1835,Incluida
+segmentada,Strawberry___Leaf_scorch,1109,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Strawberry___healthy,456,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Tomato___Bacterial_spot,2127,Incluida
+segmentada,Tomato___Early_blight,1000,Incluida
+segmentada,Tomato___Late_blight,1909,Incluida
+segmentada,Tomato___Leaf_Mold,952,Incluida
+segmentada,Tomato___Septoria_leaf_spot,1771,Incluida
+segmentada,Tomato___Spider_mites Two-spotted_spider_mite,1676,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Tomato___Target_Spot,1404,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Tomato___Tomato_Yellow_Leaf_Curl_Virus,5357,Fuera de los 12 pares de diagnóstico explícito elegidos
+segmentada,Tomato___Tomato_mosaic_virus,373,Incluida
+segmentada,Tomato___healthy,1591,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_train,Apple Scab Leaf,83,Incluida
+pd_train,Apple leaf,82,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_train,Apple rust leaf,79,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_train,Bell_pepper leaf,53,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_train,Bell_pepper leaf spot,62,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_train,Blueberry leaf,106,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_train,Cherry leaf,47,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_train,Corn Gray leaf spot,64,Incluida
+pd_train,Corn leaf blight,180,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_train,Corn rust leaf,106,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_train,Peach leaf,103,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_train,Potato leaf early blight,109,Incluida
+pd_train,Potato leaf late blight,97,Incluida
+pd_train,Raspberry leaf,112,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_train,Soyabean leaf,57,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_train,Squash Powdery mildew leaf,124,Incluida
+pd_train,Strawberry leaf,88,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_train,Tomato Early blight leaf,79,Incluida
+pd_train,Tomato Septoria leaf spot,140,Incluida
+pd_train,Tomato leaf,55,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_train,Tomato leaf bacterial spot,101,Incluida
+pd_train,Tomato leaf late blight,101,Incluida
+pd_train,Tomato leaf mosaic virus,44,Incluida
+pd_train,Tomato leaf yellow virus,70,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_train,Tomato mold leaf,85,Incluida
+pd_train,Tomato two spotted spider mites leaf,2,Sin clase de prueba en PlantDoc
+pd_train,grape leaf,57,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_train,grape leaf black rot,56,Incluida
+pd_test,Apple Scab Leaf,10,Incluida
+pd_test,Apple leaf,9,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_test,Apple rust leaf,10,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_test,Bell_pepper leaf,8,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_test,Bell_pepper leaf spot,9,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_test,Blueberry leaf,11,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_test,Cherry leaf,10,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_test,Corn Gray leaf spot,4,Incluida
+pd_test,Corn leaf blight,12,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_test,Corn rust leaf,10,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_test,Peach leaf,9,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_test,Potato leaf early blight,8,Incluida
+pd_test,Potato leaf late blight,8,Incluida
+pd_test,Raspberry leaf,7,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_test,Soyabean leaf,8,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_test,Squash Powdery mildew leaf,6,Incluida
+pd_test,Strawberry leaf,8,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_test,Tomato Early blight leaf,9,Incluida
+pd_test,Tomato Septoria leaf spot,11,Incluida
+pd_test,Tomato leaf,8,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_test,Tomato leaf bacterial spot,9,Incluida
+pd_test,Tomato leaf late blight,10,Incluida
+pd_test,Tomato leaf mosaic virus,10,Incluida
+pd_test,Tomato leaf yellow virus,6,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_test,Tomato mold leaf,6,Incluida
+pd_test,grape leaf,12,Fuera de los 12 pares de diagnóstico explícito elegidos
+pd_test,grape leaf black rot,8,Incluida

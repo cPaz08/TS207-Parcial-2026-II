@@ -1,0 +1,4 @@
+metodo,exactitud,diferencia_azar_pp
+Azar uniforme (esperado),0.08333333333333333,0.0
+Clase mayoritaria,0.14837209302325582,6.50387596899225
+Random Forest · 8 píxeles,0.5846511627906976,50.131782945736425

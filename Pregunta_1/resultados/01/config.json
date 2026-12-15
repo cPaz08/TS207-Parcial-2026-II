@@ -1,0 +1,34 @@
+{
+  "semilla": 42,
+  "fuentes": {
+    "PV": [
+      "spMohanty/PlantVillage-Dataset",
+      "7f7ecc7e1eaca78107e3affe7cb5abd9427e139a"
+    ],
+    "PD": [
+      "pratikkayal/PlantDoc-Dataset",
+      "5467f6012d78d1c446145d5f582da6096f852ae8"
+    ]
+  },
+  "clases": {
+    "manzana_sarna": 0,
+    "maiz_mancha_gris": 1,
+    "uva_podredumbre_negra": 2,
+    "papa_tizon_temprano": 3,
+    "papa_tizon_tardio": 4,
+    "calabaza_oidio": 5,
+    "tomate_mancha_bacteriana": 6,
+    "tomate_tizon_temprano": 7,
+    "tomate_tizon_tardio": 8,
+    "tomate_moho": 9,
+    "tomate_septoria": 10,
+    "tomate_mosaico": 11
+  },
+  "proporcion_pv": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "distancia_maxima": 3,
+  "resolucion": 224
+}

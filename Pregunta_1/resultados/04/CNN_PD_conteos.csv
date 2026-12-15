@@ -1,0 +1,13 @@
+real,manzana_sarna,maiz_mancha_gris,uva_podredumbre_negra,papa_tizon_temprano,papa_tizon_tardio,calabaza_oidio,tomate_mancha_bacteriana,tomate_tizon_temprano,tomate_tizon_tardio,tomate_moho,tomate_septoria,tomate_mosaico
+manzana_sarna,1,1,3,1,0,1,0,1,1,0,1,0
+maiz_mancha_gris,0,1,0,0,0,0,0,1,0,0,2,0
+uva_podredumbre_negra,2,2,2,0,0,0,0,1,0,0,1,0
+papa_tizon_temprano,0,0,1,3,0,0,0,3,1,0,0,0
+papa_tizon_tardio,2,0,0,1,0,0,0,0,5,0,0,0
+calabaza_oidio,0,0,2,1,0,1,0,1,1,0,0,0
+tomate_mancha_bacteriana,0,2,2,0,0,0,0,0,2,0,3,0
+tomate_tizon_temprano,1,0,1,1,0,0,0,3,2,0,1,0
+tomate_tizon_tardio,1,1,0,0,0,0,0,3,4,0,1,0
+tomate_moho,0,0,0,0,0,0,0,2,3,0,1,0
+tomate_septoria,2,0,0,1,0,0,1,4,1,0,2,0
+tomate_mosaico,1,1,5,0,0,0,0,0,3,0,0,0

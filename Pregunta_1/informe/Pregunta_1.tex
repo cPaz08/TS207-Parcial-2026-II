@@ -1,0 +1,201 @@
+\documentclass{article}
+\usepackage{fontspec}
+\usepackage[preprint,nonatbib]{neurips_2025}
+\setmainfont{Times New Roman}
+\usepackage{graphicx,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={Del laboratorio al campo: diagnóstico foliar bajo cambio de dominio},pdfauthor={Carlos Daniel Paz Valdivia}}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\title{Del laboratorio al campo: diagnóstico foliar\\ bajo cambio de dominio}
+\author{Carlos Daniel Paz Valdivia\\Universidad Nacional de Ingeniería, FIIS · Posgrado\\TS-207 · Examen parcial 2026-II · Pregunta 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Una ResNet-18 entrenada en PlantVillage acertó el 99,21\,\% de las imágenes de prueba del mismo origen y solo el 24,24\,\% de 99 fotografías de PlantDoc. Ocho píxeles del borde permitieron clasificar el 58,47\,\% de las imágenes de origen. Retirar el fondo durante el entrenamiento elevó la exactitud externa al 30,30\,\%. Ajustar el clasificador con veinte fotos de campo por clase la elevó al 36,36\,\%, aunque detectó apenas uno de ocho casos de tizón tardío de papa. La calibración aprendida en origen aumentó el error de calibración de ambas redes en campo.
+\end{abstract}
+
+\section{Motivación y antecedentes}
+El diagnóstico visual de una hoja exige distinguir tanto el cultivo como la enfermedad. Confundir el tizón tardío de la papa con el del tomate cuenta como error, aun si se identifica el tipo de lesión. La pregunta experimental es cuánto del rendimiento en condiciones controladas se conserva al cambiar el origen de las fotografías.
+
+Mohanty et al. [1] documentaron un rendimiento elevado en PlantVillage y una caída en imágenes externas. PlantDoc [2] permite examinar esa diferencia en escenas con fondos, iluminación y encuadres diversos. Noyan [3] mostró que el borde de una imagen puede contener información de clase. Para estudiar la relación entre ese indicio y las decisiones de dos redes se combinan un clasificador de bordes, mapas de localización y un cambio deliberado del fondo de entrenamiento.
+
+\section{Datos y separación de dominios}
+Se seleccionaron doce pares cultivo--enfermedad con diagnóstico explícito en ambas fuentes. Se descartaron clases sanas y correspondencias ambiguas, como equiparar un tizón genérico de maíz con un subtipo específico. El clasificador siempre escoge una de doce enfermedades y no identifica hojas sanas.
+
+\begin{center}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Fuente & Condición & Entrenamiento & Validación & Prueba\\
+\midrule
+PlantVillage (PV) & Hoja en entorno controlado & 10\,001 & 2\,139 & 2\,150\\
+PlantDoc (PD) & Escenas de campo & 1\,073 & --- & 99\\
+\bottomrule
+\end{tabular}
+\end{center}
+Solo se usó entrenamiento de PD en el ajuste con pocos ejemplos. Las 99 fotos externas se reservaron para medir resultados. Las decisiones sobre épocas y temperatura se tomaron en validación de PV. Una clase de PD tiene solo cuatro fotos de prueba, por lo que un error cambia su sensibilidad en 25 puntos porcentuales (pp).
+
+\newpage
+\subsection{Correspondencia y control de duplicados}
+La tabla 1 conserva los nombres diagnósticos abreviados de ambas fuentes. La tabla auxiliar \texttt{resultados/01/correspondencia.csv} incluye los nombres originales de las clases. Los identificadores de esta tabla y de las matrices empiezan en 1, a diferencia de los índices de Python que empiezan en 0.
+
+\begin{center}
+{\small\textbf{Tabla 1.} Clases compartidas y conteos efectivos. E, V y P indican entrenamiento, validación y prueba.}\\[4pt]
+\setlength{\tabcolsep}{3.6pt}\footnotesize
+\begin{tabular}{rlllrrrrr}
+\toprule
+ & & & &\multicolumn{3}{c}{PV}&\multicolumn{2}{c}{PD}\\
+ID & Cultivo & Etiqueta PV & Etiqueta PD & E & V & P & E & P\\
+\midrule
+1 & Manzana & Apple scab & Apple scab &441&94&95&83&10\\
+2 & Maíz & Cercospora / gray spot & Gray leaf spot &359&77&77&64&4\\
+3 & Uva & Black rot & Black rot &824&180&176&56&8\\
+4 & Papa & Early blight & Early blight &700&148&152&106&8\\
+5 & Papa & Late blight & Late blight &700&148&152&96&8\\
+6 & Calabaza & Powdery mildew & Powdery mildew &1284&276&275&124&6\\
+7 & Tomate & Bacterial spot & Bacterial spot &1488&320&319&100&9\\
+8 & Tomate & Early blight & Early blight &700&148&152&78&9\\
+9 & Tomate & Late blight & Late blight &1336&287&286&99&10\\
+10 & Tomate & Leaf mold & Mold &668&140&144&85&6\\
+11 & Tomate & Septoria leaf spot & Septoria leaf spot &1240&265&266&138&11\\
+12 & Tomate & Tomato mosaic virus & Mosaic virus &261&56&56&44&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+En PV se agruparon tomas por identificador de hoja, coincidencia exacta de píxeles RGB mediante SHA-256 y similitud perceptual. Se compararon huellas de 64 bits derivadas de la transformada del coseno, con distancia de Hamming de hasta tres bits y rotaciones de múltiplos de 90 grados. Los grupos se dividieron por clase en proporciones aproximadas de 70, 15 y 15\,\% con semilla 42. Las versiones segmentadas heredaron la partición de la fotografía original.
+
+En PD se mantuvo la prueba oficial y se retiraron diez imágenes de entrenamiento agrupadas con ella. No se detectaron grupos compartidos entre particiones activas. En PV, 4\,482 imágenes carecían de identificador de hoja. El filtro visual puede omitir recortes o reunir fotografías distintas. Las 2\,150 imágenes de prueba provienen de 1\,047 grupos, por lo que las observaciones no son necesariamente independientes.
+
+\section{Modelos y protocolo experimental}
+\textbf{A. CNN propia.} Se inicializaron aleatoriamente cuatro bloques de 32, 64, 128 y 256 canales. Cada uno aplica convolución de $3\times3$, normalización por lotes, ReLU y agrupamiento máximo de $2\times2$. Un promedio espacial global y una capa lineal producen doce puntajes. La red tiene 391\,980 parámetros entrenables. Se entrenó 20 épocas con tasa inicial 0,01, dividida entre diez cada cinco épocas. El mayor F1 macro de validación correspondió a la época 14.
+
+\textbf{B. Transferencia.} Se sustituyó la capa final de ResNet-18 [4] preentrenada en ImageNet por una capa de 512 entradas y doce salidas. Durante dos épocas se entrenó solo esa capa a tasa 0,01, con las estadísticas del extractor fijas. Desde el mejor estado de esa fase se ajustó toda la red diez épocas a tasa 0,001. Se seleccionó la época global 10.
+
+Ambos modelos usaron imágenes RGB de $224\times224$, normalización de ImageNet, volteo horizontal aleatorio solo en entrenamiento, entropía cruzada, lotes de 16 y SGD con momento 0,9 y penalización de pesos $5\times10^{-4}$. Se comparan protocolos completos. La arquitectura y la inicialización varían a la vez.
+
+\textbf{Reproducibilidad.} El repositorio conserva las predicciones originales de Colab. Al repetir localmente el bosque de ocho píxeles con las mismas características, semilla y versión de scikit-learn, coincidieron 2\,012 de 2\,150 predicciones. El recuento pasó de 1\,257 a 1\,254 aciertos. No se identificó la causa de la discrepancia. Se informan los resultados originales.
+
+\newpage
+\section{Generalización sin adaptación a PlantDoc}
+La exactitud mide el porcentaje total de aciertos. El F1 macro promedia los F1 de las doce clases con el mismo peso y asigna cero a clases sin predicciones. Se definió la brecha como el resultado de PV menos el de PD, en puntos porcentuales, antes de redondear. En esta comparación ninguna red recibió ejemplos de PD para entrenar.
+
+\begin{center}
+{\small\textbf{Tabla 2.} Pruebas en color. Las columnas de rendimiento se expresan en porcentajes.}\\[4pt]
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{3}{c}{Exactitud}&\multicolumn{3}{c}{F1 macro}\\
+Modelo & PV & PD & Brecha (pp)& PV & PD & Brecha (pp)\\
+\midrule
+CNN propia &95,72&17,17&78,55&95,62&14,07&81,54\\
+ResNet-18 &99,21&24,24&74,97&99,13&19,15&79,98\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{matrices.pdf}\\
+\parbox{\linewidth}{\small\textbf{Figura 1.} Matrices de confusión en PD. Las filas son clases reales y las columnas, predicciones. Los números son conteos, las celdas vacías indican cero y el color representa la proporción por fila. Los recuadros marcan la diagonal. Los códigos se definen en la tabla 1.}
+\end{center}
+
+En PV la CNN cometió 92 errores y ResNet-18, 17. En PD ambas acertaron diez fotos y fallaron 68. Solo la CNN acertó siete y solo ResNet-18 acertó catorce. La ventaja neta de siete aciertos de ResNet-18 en campo convive con fallos compartidos.
+
+La CNN confundió cinco de diez imágenes de mosaico del tomate con podredumbre negra de uva (fila 12, columna 3). En tizón tardío de papa, la CNN asignó cinco de ocho fotos al tizón tardío del tomate y ResNet-18 asignó seis (fila 5, columna 9). Ninguna predijo la clase 5 en las 99 fotos. Los cero falsos positivos de esa clase se explican por la ausencia de alertas, con ocho falsos negativos en cada modelo.
+
+\subsection{¿Cuánta información aportan ocho píxeles?}
+Siguiendo a Noyan [3], se extrajeron los canales RGB de las cuatro esquinas y los puntos medios de los cuatro bordes antes del redimensionamiento. Un bosque aleatorio de 100 árboles entrenado con esas 24 variables acertó 1\,257 de 2\,150 imágenes de PV (\textbf{58,47\,\%}, F1 macro de 51,38\,\%). El azar uniforme da $1/12=8,33$\,\% y predecir siempre mancha bacteriana de tomate da 14,84\,\%. La ventaja frente a esta segunda referencia fue de 43,63 pp.
+
+Los bordes aportan señal predictiva. Pueden contener partes de hojas además de indicios de iluminación y fondo. El 49\,\% de Noyan con 38 clases y otra partición no constituye una referencia directamente comparable. El bosque tampoco permite inferir qué señales aprovecharon las dos redes.
+\newpage
+\section{Localización de la evidencia con Grad-CAM}
+Se calculó Grad-CAM [5] para la clase predicha de cada imagen. Se promediaron espacialmente los gradientes de su puntaje respecto al último bloque, se ponderaron los canales y se aplicó ReLU. Los mapas de $14\times14$ de la CNN y $7\times7$ de ResNet se interpolaron a $224\times224$. La distinta resolución limita la comparación espacial. En PD los mapas se interpretan visualmente porque no existen máscaras equivalentes.
+
+\begin{center}
+\includegraphics[width=.492\linewidth]{../resultados/06/gradcam_papa_tizon_tardio.png}\hfill
+\includegraphics[width=.492\linewidth]{../resultados/06/gradcam_tomate_tizon_temprano.png}\\
+\parbox{\linewidth}{\small\textbf{Figura 2.} Tizón tardío de papa (izquierda) y temprano de tomate (derecha). Cada bloque muestra la foto, la CNN y ResNet-18. Las primeras dos filas son de PV y las últimas de PD. El amarillo indica mayor activación relativa en cada mapa. El cian delimita la máscara estimada de PV.}
+\end{center}
+
+Para cada mapa positivo $H$ y máscara $M$ se midió $R=\sum_{ij}H_{ij}M_{ij}/\sum_{ij}H_{ij}$. La máscara se obtuvo de la foto segmentada con máximo RGB mayor que 20 sobre 255 y se ajustó por vecino más cercano. Se excluyeron siete máscaras que cubrían todo el encuadre. Ningún mapa tuvo masa nula. Cada una de las 2\,143 fotografías válidas contribuyó por igual.
+
+\begin{center}
+{\small\textbf{Tabla 3.} Distribución de la activación en PV. La hoja ocupó en promedio el 46,93\,\% del área.}\\[4pt]
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Modelo & Dentro (\%) & Fuera (\%) & Desv. dentro (pp) & Dentro menos área (pp)\\
+\midrule
+CNN propia &54,73&45,27&26,60&7,80\\
+ResNet-18 &64,06&35,94&13,38&17,13\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+ResNet concentró 9,33 pp más de activación en la hoja. Al excluir las veinte máscaras con área inferior al 5\,\% o superior al 95\,\%, incluidas las siete inválidas, la diferencia fue de 9,39 pp. En la segunda imagen de tomate de PV la máscara cubre apenas el 4,91\,\% y omite parte de la hoja oscura. Una activación fuera del contorno puede corresponder a tejido excluido.
+
+En la primera foto de papa de PV ambas redes acertaron y concentraron el 91,0\,\% y el 78,0\,\% dentro de la hoja. En la primera de PD ambas predijeron tizón tardío de tomate. En la última foto de tomate de PD solo ResNet acertó. Localizar una región de la hoja no garantiza identificar el cultivo ni distinguir la lesión. Los mapas explican la predicción de cada red y no miden dependencia causal del fondo.
+\newpage
+\section{Mitigación y ajuste con pocos ejemplos}
+\textbf{Retirar el fondo.} D repitió el protocolo de B con las 10\,001 imágenes segmentadas de entrenamiento, validación en color y selección en la época 5. En PV obtuvo 91,53\,\% de exactitud y 91,90\,\% de F1 macro. En PD alcanzó 30,30\,\% y 26,61\,\%. Corrigió 14 errores externos de B y perdió ocho aciertos. La brecha de exactitud bajó de 74,97 a 61,23 pp por una mejora de 6,06 pp en campo y una pérdida de 7,67 pp en origen. La segmentación también cambia los contornos y puede suprimir tejido.
+
+\begin{center}
+\begin{minipage}{.43\linewidth}
+\textbf{Adaptación a PD.} Se partió de copias de B con el extractor fijo. Para $k=5$ y $20$ fotos por clase se ajustó la capa final cinco épocas con SGD a 0,001. Las primeras cinco fotos estaban incluidas en las veinte. Para $k=0$ se conservó B.
+\end{minipage}\hfill
+\begin{minipage}{.55\linewidth}
+\includegraphics[width=\linewidth]{curva.pdf}\\
+{\footnotesize\textbf{Figura 3.} Exactitud (azul) y F1 macro (naranja) en las mismas 99 fotos externas.}
+\end{minipage}
+\end{center}
+
+Con cinco fotos por clase se corrigieron once errores y se perdieron once aciertos. El F1 macro pasó de 19,15 a 22,99\,\%. Con veinte se alcanzaron 36 aciertos (36,36\,\%) y 36,88\,\% de F1 macro. La comparación usa una sola reserva y 20 frente a 75 actualizaciones. No aísla el efecto del tamaño de muestra del número de pasos.
+
+\section{Calibración y límites de uso}
+Se estimó una temperatura positiva por red minimizando la pérdida logarítmica en las 2\,139 imágenes de validación de PV [6]. Al dividir los puntajes por $T$ antes de \emph{softmax} se conserva la clase ganadora. El ECE promedia la diferencia absoluta entre confianza y exactitud de diez intervalos de igual ancho, ponderada por su frecuencia. Se aplicó el mismo $T$ en ambas pruebas.
+
+\begin{center}
+\includegraphics[width=.95\linewidth]{fiabilidad.pdf}\\
+\parbox{\linewidth}{\footnotesize\textbf{Figura 4.} Círculos azules antes del ajuste y cruces naranjas después. Cada punto representa un intervalo ocupado. Por debajo de la diagonal hay exceso de confianza. Los intervalos con pocos casos son inestables.}
+\end{center}
+
+Con $T=0,605$ el ECE de la CNN cayó de 3,31 a 0,78 pp en PV y subió de 65,02 a 72,33 pp en PD. Con $T=0,873$ el de ResNet pasó de 0,37 a 0,38 pp en PV y de 56,38 a 58,85 pp en PD. Ambas temperaturas concentraron más la probabilidad en la clase ganadora. En PD la confianza media de la CNN aumentó de 82,20 a 89,50\,\% con solo 17,17\,\% de aciertos. El ajuste en origen agravó la sobreconfianza externa. Tras el ajuste, la CNN acertó solo ocho de las 60 predicciones externas con confianza de al menos 90\,\%.
+
+\textbf{Agricultura peruana.} Con veinte ejemplos por clase se omitieron siete de los ocho casos de tizón tardío de papa y diez de las once alertas fueron falsas. Un falso negativo podría retrasar la inspección de una parcela afectada y un falso positivo inducir gasto y exposición innecesarios a fungicidas. Con tan pocos casos y posibles errores de etiqueta en PD, el modelo no justifica decisiones de tratamiento. Antes de usarlo en los Andes se requiere validación local con papas nativas, hojas sanas, distintas condiciones de captura y diagnóstico de referencia por especialistas.
+\newpage
+\begin{thebibliography}{9}
+\bibitem{mohanty} Mohanty, S. P., Hughes, D. P. y Salathé, M. (2016).
+Using Deep Learning for Image-Based Plant Disease Detection.
+\emph{Frontiers in Plant Science}, 7, 1419.
+\href{https://doi.org/10.3389/fpls.2016.01419}{doi:10.3389/fpls.2016.01419}.
+\bibitem{singh} Singh, D., Jain, N., Jain, P., Kayal, P., Kumawat, S. y Batra, N. (2020).
+PlantDoc: A Dataset for Visual Plant Disease Detection.
+\emph{7th ACM IKDD CoDS and 25th COMAD}, 249--253.
+\href{https://arxiv.org/abs/1911.10317}{arXiv:1911.10317}.
+\bibitem{noyan} Noyan, M. A. (2022).
+Uncovering bias in the PlantVillage dataset.
+\href{https://arxiv.org/abs/2206.04374}{arXiv:2206.04374}.
+\bibitem{he} He, K., Zhang, X., Ren, S. y Sun, J. (2016).
+Deep Residual Learning for Image Recognition.
+\emph{IEEE Conference on Computer Vision and Pattern Recognition}, 770--778.
+\href{https://arxiv.org/abs/1512.03385}{arXiv:1512.03385}.
+\bibitem{cam} Selvaraju, R. R., Cogswell, M., Das, A., Vedantam, R., Parikh, D. y Batra, D. (2017).
+Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization.
+\emph{IEEE International Conference on Computer Vision}, 618--626.
+\href{https://arxiv.org/abs/1610.02391}{arXiv:1610.02391}.
+\bibitem{guo} Guo, C., Pleiss, G., Sun, Y. y Weinberger, K. Q. (2017).
+On Calibration of Modern Neural Networks.
+\emph{Proceedings of Machine Learning Research}, 70, 1321--1330.
+\href{https://proceedings.mlr.press/v70/guo17a.html}{ICML}.
+\end{thebibliography}
+
+\subsection*{Fuentes de datos y figuras}
+Las fotografías y sus versiones segmentadas proceden de
+\href{https://github.com/spMohanty/PlantVillage-Dataset/tree/7f7ecc7e1eaca78107e3affe7cb5abd9427e139a}{PlantVillage, revisión 7f7ecc7}
+y \href{https://github.com/pratikkayal/PlantDoc-Dataset/tree/5467f6012d78d1c446145d5f582da6096f852ae8}{PlantDoc, revisión 5467f60} [1, 2].
+La figura 2 incorpora las fotografías de ambas colecciones y superpone los mapas de las redes. PlantDoc se distribuye bajo \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Las rutas de los ejemplos figuran en \texttt{resultados/06/ejemplos.csv}. Las otras figuras se calcularon a partir de las predicciones y las mediciones por intervalo.
+
+\subsection*{Material reproducible}
+Desde la raíz del repositorio, el comando \texttt{python Pregunta\_1/run.py} ejecuta los nueve experimentos y controles con el entorno especificado en \texttt{requirements.txt}. El comando \texttt{python Pregunta\_1/verificar.py} comprueba las cifras archivadas sin volver a entrenar. Se utilizó asistencia de IA en la programación, la revisión de resultados y la preparación del texto.
+\end{document}

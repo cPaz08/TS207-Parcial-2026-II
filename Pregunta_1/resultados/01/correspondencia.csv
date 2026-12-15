@@ -1,0 +1,13 @@
+id,PV,PD,clase,color,segmentada,pd_train,pd_test,criterio
+0,Apple___Apple_scab,Apple Scab Leaf,manzana_sarna,630,630,83,10,Mismo cultivo y diagnóstico explícito
+1,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,Corn Gray leaf spot,maiz_mancha_gris,513,513,64,4,Mismo cultivo y diagnóstico explícito
+2,Grape___Black_rot,grape leaf black rot,uva_podredumbre_negra,1180,1180,56,8,Mismo cultivo y diagnóstico explícito
+3,Potato___Early_blight,Potato leaf early blight,papa_tizon_temprano,1000,1000,109,8,Mismo cultivo y diagnóstico explícito
+4,Potato___Late_blight,Potato leaf late blight,papa_tizon_tardio,1000,1000,97,8,Mismo cultivo y diagnóstico explícito
+5,Squash___Powdery_mildew,Squash Powdery mildew leaf,calabaza_oidio,1835,1835,124,6,Mismo cultivo y diagnóstico explícito
+6,Tomato___Bacterial_spot,Tomato leaf bacterial spot,tomate_mancha_bacteriana,2127,2127,101,9,Mismo cultivo y diagnóstico explícito
+7,Tomato___Early_blight,Tomato Early blight leaf,tomate_tizon_temprano,1000,1000,79,9,Mismo cultivo y diagnóstico explícito
+8,Tomato___Late_blight,Tomato leaf late blight,tomate_tizon_tardio,1909,1909,101,10,Mismo cultivo y diagnóstico explícito
+9,Tomato___Leaf_Mold,Tomato mold leaf,tomate_moho,952,952,85,6,Mismo cultivo y diagnóstico explícito
+10,Tomato___Septoria_leaf_spot,Tomato Septoria leaf spot,tomate_septoria,1771,1771,140,11,Mismo cultivo y diagnóstico explícito
+11,Tomato___Tomato_mosaic_virus,Tomato leaf mosaic virus,tomate_mosaico,373,373,44,10,Mismo cultivo y diagnóstico explícito

@@ -1,0 +1,298 @@
+ruta,id,clase,k,pred,predicha,confianza,acierto
+PD/test/Apple Scab Leaf/052609%20Hartman%20Crabapple%20scab%20single%20leaf.JPG.jpg,0,manzana_sarna,0,0,manzana_sarna,0.9919199,True
+PD/test/Apple Scab Leaf/1b321015-6e33-4f18-aade-888f4383fe92.jpeg.jpg,0,manzana_sarna,0,3,papa_tizon_temprano,0.34597498,False
+PD/test/Apple Scab Leaf/28-500x375.jpg,0,manzana_sarna,0,8,tomate_tizon_tardio,0.84290785,False
+PD/test/Apple Scab Leaf/816.jpg,0,manzana_sarna,0,10,tomate_septoria,0.8810892,False
+PD/test/Apple Scab Leaf/apple%20scab%20leaf.jpg,0,manzana_sarna,0,3,papa_tizon_temprano,0.99999404,False
+PD/test/Apple Scab Leaf/apple%20scabnew.jpg,0,manzana_sarna,0,8,tomate_tizon_tardio,0.92755777,False
+PD/test/Apple Scab Leaf/apple-scab-5366820.jpg,0,manzana_sarna,0,7,tomate_tizon_temprano,0.59176844,False
+PD/test/Apple Scab Leaf/apples_apple-scab_01_zoom.jpg,0,manzana_sarna,0,1,maiz_mancha_gris,0.9150951,False
+PD/test/Apple Scab Leaf/apples_apple-scab_02_thm.jpg,0,manzana_sarna,0,8,tomate_tizon_tardio,0.97781914,False
+PD/test/Apple Scab Leaf/apples_apple-scab_10_zoom.jpg,0,manzana_sarna,0,5,calabaza_oidio,0.8695505,False
+PD/test/Corn Gray leaf spot/IMG_42231.jpg,1,maiz_mancha_gris,0,8,tomate_tizon_tardio,0.6025261,False
+PD/test/Corn Gray leaf spot/rsz0803Figure6.jpg,1,maiz_mancha_gris,0,5,calabaza_oidio,0.33135286,False
+"PD/test/Corn Gray leaf spot/show_picture.asp?id=aaaaaaaaaaogcqq&w2=420&h2=378&clip=center,420,378&meta=0.jpg",1,maiz_mancha_gris,0,1,maiz_mancha_gris,0.99281055,True
+PD/test/Corn Gray leaf spot/strom5.jpg,1,maiz_mancha_gris,0,1,maiz_mancha_gris,0.999985,True
+PD/test/grape leaf black rot/03gb.jpg,2,uva_podredumbre_negra,0,8,tomate_tizon_tardio,0.5373055,False
+PD/test/grape leaf black rot/35589125035_662dd5b258_b.jpg,2,uva_podredumbre_negra,0,10,tomate_septoria,0.54470205,False
+PD/test/grape leaf black rot/5-29black-rot-chardRR.jpg,2,uva_podredumbre_negra,0,2,uva_podredumbre_negra,0.5580225,True
+PD/test/grape leaf black rot/Black%20rot%20on%20foliage.jpg,2,uva_podredumbre_negra,0,1,maiz_mancha_gris,0.4864485,False
+PD/test/grape leaf black rot/Black%20rot%20on%20foliage2.jpg,2,uva_podredumbre_negra,0,2,uva_podredumbre_negra,0.52586013,True
+PD/test/grape leaf black rot/brleaf2_zoom.jpg,2,uva_podredumbre_negra,0,1,maiz_mancha_gris,0.98306894,False
+PD/test/grape leaf black rot/grape_F15a.jpg,2,uva_podredumbre_negra,0,10,tomate_septoria,0.77750325,False
+PD/test/grape leaf black rot/piano%20gully%20spray%20seed%20damage%2006%20%289%29.JPG.jpg,2,uva_podredumbre_negra,0,8,tomate_tizon_tardio,0.7950778,False
+PD/test/Potato leaf early blight/3023.jpg,3,papa_tizon_temprano,0,3,papa_tizon_temprano,0.40836477,True
+PD/test/Potato leaf early blight/backus-056-potato-blight.jpg,3,papa_tizon_temprano,0,7,tomate_tizon_temprano,0.49888703,False
+PD/test/Potato leaf early blight/early-blight-alternaria-alternata-leaf-spotting-on-potato-leaf-X91XJE.jpg,3,papa_tizon_temprano,0,3,papa_tizon_temprano,0.99207366,True
+PD/test/Potato leaf early blight/early-blight-or-target-spot-alternaria-solani-lesions-on-a-tomato-AXK6AY.jpg,3,papa_tizon_temprano,0,3,papa_tizon_temprano,0.5943694,True
+PD/test/Potato leaf early blight/earlyblightpotato.jpg,3,papa_tizon_temprano,0,8,tomate_tizon_tardio,0.91614527,False
+PD/test/Potato leaf early blight/potato-blight-phytophthora-infestans-close-up-of-upper-surface-of-BMMRXC.jpg,3,papa_tizon_temprano,0,8,tomate_tizon_tardio,0.9934675,False
+PD/test/Potato leaf early blight/potato-early-blight-alternaria-alternata-lesion-on-a-potato-leaf-a1w1em.jpg,3,papa_tizon_temprano,0,8,tomate_tizon_tardio,0.4557473,False
+PD/test/Potato leaf early blight/potatobd001.jpg,3,papa_tizon_temprano,0,8,tomate_tizon_tardio,0.9373935,False
+PD/test/Potato leaf late blight/1421_0.jpeg?itok=FMtmgePj.jpg,4,papa_tizon_tardio,0,3,papa_tizon_temprano,0.8013484,False
+PD/test/Potato leaf late blight/20090710-lateblight.jpg,4,papa_tizon_tardio,0,8,tomate_tizon_tardio,0.9963882,False
+PD/test/Potato leaf late blight/2540_600.jpg,4,papa_tizon_tardio,0,8,tomate_tizon_tardio,0.9334971,False
+PD/test/Potato leaf late blight/5816740026_d42ef24413_Phytophthora-Infestans.jpg,4,papa_tizon_tardio,0,8,tomate_tizon_tardio,0.9998932,False
+PD/test/Potato leaf late blight/B2750109-Late_blight_on_a_potato_plant-SPL.jpg,4,papa_tizon_tardio,0,8,tomate_tizon_tardio,0.80006653,False
+PD/test/Potato leaf late blight/LateBlight04.jpg,4,papa_tizon_tardio,0,3,papa_tizon_temprano,0.9539576,False
+PD/test/Potato leaf late blight/irish-blight-symptoms-on-potato-leaves-atmf8b.jpg,4,papa_tizon_tardio,0,8,tomate_tizon_tardio,0.99295914,False
+PD/test/Potato leaf late blight/potato-late-blight.jpg,4,papa_tizon_tardio,0,8,tomate_tizon_tardio,0.9993942,False
+PD/test/Squash Powdery mildew leaf/Powdery-Mildew-on-squash.jpg,5,calabaza_oidio,0,2,uva_podredumbre_negra,0.59633,False
+PD/test/Squash Powdery mildew leaf/powdery-mildew-erysiphe-plantani-on-young-sycamore-leaves-b774tm.jpg,5,calabaza_oidio,0,8,tomate_tizon_tardio,0.99478525,False
+PD/test/Squash Powdery mildew leaf/powdery-mildew-on-pumpkin-leaves-close-up-2.jpg,5,calabaza_oidio,0,5,calabaza_oidio,0.7277661,True
+PD/test/Squash Powdery mildew leaf/powdery-mildew-sphaerotheca-fuliginea-infection-on-pumpkin-leaves-ajdkkx.jpg,5,calabaza_oidio,0,3,papa_tizon_temprano,0.81760687,False
+PD/test/Squash Powdery mildew leaf/squash-leave-w-powd-mild.jpg,5,calabaza_oidio,0,7,tomate_tizon_temprano,0.9944385,False
+PD/test/Squash Powdery mildew leaf/surface.jpg,5,calabaza_oidio,0,5,calabaza_oidio,0.51799226,True
+PD/test/Tomato leaf bacterial spot/%2320+Bacterial+Spot+and+Speck.jpg,6,tomate_mancha_bacteriana,0,8,tomate_tizon_tardio,0.72578084,False
+PD/test/Tomato leaf bacterial spot/07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg,6,tomate_mancha_bacteriana,0,1,maiz_mancha_gris,0.93273807,False
+PD/test/Tomato leaf bacterial spot/Bacterial_spots563.jpg,6,tomate_mancha_bacteriana,0,8,tomate_tizon_tardio,0.91812795,False
+PD/test/Tomato leaf bacterial spot/Tom_Bact3.jpg,6,tomate_mancha_bacteriana,0,8,tomate_tizon_tardio,0.5545819,False
+PD/test/Tomato leaf bacterial spot/Tom_Bact7.jpg,6,tomate_mancha_bacteriana,0,10,tomate_septoria,0.98211825,False
+PD/test/Tomato leaf bacterial spot/Tomato%2BBacterial%2BSpot%2Bon%2BLeaves.jpg,6,tomate_mancha_bacteriana,0,7,tomate_tizon_temprano,0.90946096,False
+PD/test/Tomato leaf bacterial spot/bact-spot-fig-1.jpg,6,tomate_mancha_bacteriana,0,1,maiz_mancha_gris,0.8980065,False
+PD/test/Tomato leaf bacterial spot/tomato_V8.jpg,6,tomate_mancha_bacteriana,0,10,tomate_septoria,0.5772876,False
+PD/test/Tomato leaf bacterial spot/tomato_bacterial-speck_01_zoom.jpg,6,tomate_mancha_bacteriana,0,10,tomate_septoria,0.9386755,False
+PD/test/Tomato Early blight leaf/039b47d574bc4bb8a14259a1cd96a741.jpg,7,tomate_tizon_temprano,0,10,tomate_septoria,0.28282824,False
+PD/test/Tomato Early blight leaf/100983448.jpg,7,tomate_tizon_temprano,0,7,tomate_tizon_temprano,0.9837548,True
+PD/test/Tomato Early blight leaf/1234080-Early-Blight.jpg,7,tomate_tizon_temprano,0,8,tomate_tizon_tardio,0.59432244,False
+PD/test/Tomato Early blight leaf/Shoemaker_7068.JPG.jpg,7,tomate_tizon_temprano,0,8,tomate_tizon_tardio,0.7205053,False
+PD/test/Tomato Early blight leaf/bugs-and-blight-061.jpg,7,tomate_tizon_temprano,0,3,papa_tizon_temprano,0.7267458,False
+PD/test/Tomato Early blight leaf/dscn3175.jpg,7,tomate_tizon_temprano,0,7,tomate_tizon_temprano,0.9286485,True
+PD/test/Tomato Early blight leaf/early_blight1-150x150.jpg,7,tomate_tizon_temprano,0,7,tomate_tizon_temprano,0.9928861,True
+PD/test/Tomato Early blight leaf/earlyblight21_.jpg,7,tomate_tizon_temprano,0,10,tomate_septoria,0.44894743,False
+PD/test/Tomato Early blight leaf/tomato_early-blight_01_zoom.jpg,7,tomate_tizon_temprano,0,7,tomate_tizon_temprano,0.99165744,True
+PD/test/Tomato leaf late blight/110822-206-Tomato-blight.jpg,8,tomate_tizon_tardio,0,8,tomate_tizon_tardio,0.9449229,True
+PD/test/Tomato leaf late blight/18c.jpg,8,tomate_tizon_tardio,0,8,tomate_tizon_tardio,0.8019181,True
+PD/test/Tomato leaf late blight/636368370164094909-late-blight-15-.jpg,8,tomate_tizon_tardio,0,8,tomate_tizon_tardio,0.9995654,True
+PD/test/Tomato leaf late blight/70.jpg,8,tomate_tizon_tardio,0,7,tomate_tizon_temprano,0.9869713,False
+PD/test/Tomato leaf late blight/E%29Tomato-late-blight-foliar.jpg,8,tomate_tizon_tardio,0,8,tomate_tizon_tardio,0.9991135,True
+PD/test/Tomato leaf late blight/IMG_5808.jpg,8,tomate_tizon_tardio,0,1,maiz_mancha_gris,0.9538193,False
+PD/test/Tomato leaf late blight/LateBlt09_06.jpg,8,tomate_tizon_tardio,0,1,maiz_mancha_gris,0.6109688,False
+PD/test/Tomato leaf late blight/dsc_8148cs.jpg,8,tomate_tizon_tardio,0,8,tomate_tizon_tardio,0.68599826,True
+PD/test/Tomato leaf late blight/image.jpg,8,tomate_tizon_tardio,0,8,tomate_tizon_tardio,0.99036855,True
+PD/test/Tomato leaf late blight/late_blight_tomato_leaf_spore1x1200.jpg,8,tomate_tizon_tardio,0,8,tomate_tizon_tardio,0.99935585,True
+PD/test/Tomato mold leaf/49%20Leafmold%20Bottom.jpg,9,tomate_moho,0,8,tomate_tizon_tardio,0.99242216,False
+PD/test/Tomato mold leaf/50%20Leafmold%20Top.jpg,9,tomate_moho,0,8,tomate_tizon_tardio,0.9751683,False
+PD/test/Tomato mold leaf/BIGSD.jpg,9,tomate_moho,0,7,tomate_tizon_temprano,0.6915713,False
+PD/test/Tomato mold leaf/black_leaf_mold_in_zina_tina.jpg,9,tomate_moho,0,7,tomate_tizon_temprano,0.98355746,False
+PD/test/Tomato mold leaf/dscn6689.jpg,9,tomate_moho,0,8,tomate_tizon_tardio,0.5603764,False
+PD/test/Tomato mold leaf/fungus-univ-of-minnesoeta.jpg,9,tomate_moho,0,7,tomate_tizon_temprano,0.9818833,False
+PD/test/Tomato Septoria leaf spot/0.jpg,10,tomate_septoria,0,8,tomate_tizon_tardio,0.9512823,False
+PD/test/Tomato Septoria leaf spot/2STEM.jpg,10,tomate_septoria,0,10,tomate_septoria,0.9480941,True
+PD/test/Tomato Septoria leaf spot/2septoria-tomato.jpg,10,tomate_septoria,0,3,papa_tizon_temprano,0.9848593,False
+PD/test/Tomato Septoria leaf spot/55830b60a7cf2.image.jpg,10,tomate_septoria,0,7,tomate_tizon_temprano,0.99948645,False
+PD/test/Tomato Septoria leaf spot/6134794031202304.jpeg.jpg,10,tomate_septoria,0,2,uva_podredumbre_negra,0.31009102,False
+PD/test/Tomato Septoria leaf spot/636227737977191231-septoria-leaf-spot-VT.jpg,10,tomate_septoria,0,7,tomate_tizon_temprano,0.9993917,False
+PD/test/Tomato Septoria leaf spot/6447731_orig.jpg,10,tomate_septoria,0,1,maiz_mancha_gris,0.552894,False
+PD/test/Tomato Septoria leaf spot/7-17-Photo3_Septoria-MARY.jpg,10,tomate_septoria,0,10,tomate_septoria,0.4992872,True
+PD/test/Tomato Septoria leaf spot/RARZ4.jpg,10,tomate_septoria,0,7,tomate_tizon_temprano,0.99660444,False
+PD/test/Tomato Septoria leaf spot/early-blight-septoria-ls-fig-3.jpg,10,tomate_septoria,0,10,tomate_septoria,0.4714265,True
+PD/test/Tomato Septoria leaf spot/sept4disease-019.jpg,10,tomate_septoria,0,2,uva_podredumbre_negra,0.88280636,False
+PD/test/Tomato leaf mosaic virus/9511.img.jpg,11,tomate_mosaico,0,7,tomate_tizon_temprano,0.9999831,False
+PD/test/Tomato leaf mosaic virus/D%29AlfMov.jpg,11,tomate_mosaico,0,10,tomate_septoria,0.88638806,False
+PD/test/Tomato leaf mosaic virus/Tomato-Mosaic-1wdr2jx-300x225.jpg,11,tomate_mosaico,0,8,tomate_tizon_tardio,0.68254954,False
+PD/test/Tomato leaf mosaic virus/everystockphoto-21099455-l.jpg,11,tomate_mosaico,0,5,calabaza_oidio,0.86236215,False
+PD/test/Tomato leaf mosaic virus/ill-tomato-of-tomato-mosaic-virus-DBE17N.jpg,11,tomate_mosaico,0,7,tomate_tizon_temprano,0.99817336,False
+PD/test/Tomato leaf mosaic virus/page_2.jpg,11,tomate_mosaico,0,2,uva_podredumbre_negra,0.595663,False
+PD/test/Tomato leaf mosaic virus/tmv-tomato-34.jpg,11,tomate_mosaico,0,7,tomate_tizon_temprano,0.76479137,False
+PD/test/Tomato leaf mosaic virus/tmv-tomato-9.jpg,11,tomate_mosaico,0,8,tomate_tizon_tardio,0.8451265,False
+PD/test/Tomato leaf mosaic virus/toma_TMV.jpg,11,tomate_mosaico,0,7,tomate_tizon_temprano,0.9602187,False
+PD/test/Tomato leaf mosaic virus/tomato_virus_04_zoom.jpg,11,tomate_mosaico,0,7,tomate_tizon_temprano,0.9564276,False
+PD/test/Apple Scab Leaf/052609%20Hartman%20Crabapple%20scab%20single%20leaf.JPG.jpg,0,manzana_sarna,5,0,manzana_sarna,0.99931705,True
+PD/test/Apple Scab Leaf/1b321015-6e33-4f18-aade-888f4383fe92.jpeg.jpg,0,manzana_sarna,5,4,papa_tizon_tardio,0.9276154,False
+PD/test/Apple Scab Leaf/28-500x375.jpg,0,manzana_sarna,5,4,papa_tizon_tardio,0.91075635,False
+PD/test/Apple Scab Leaf/816.jpg,0,manzana_sarna,5,10,tomate_septoria,0.80866694,False
+PD/test/Apple Scab Leaf/apple%20scab%20leaf.jpg,0,manzana_sarna,5,3,papa_tizon_temprano,0.99961615,False
+PD/test/Apple Scab Leaf/apple%20scabnew.jpg,0,manzana_sarna,5,9,tomate_moho,0.6637926,False
+PD/test/Apple Scab Leaf/apple-scab-5366820.jpg,0,manzana_sarna,5,0,manzana_sarna,0.97205746,True
+PD/test/Apple Scab Leaf/apples_apple-scab_01_zoom.jpg,0,manzana_sarna,5,0,manzana_sarna,0.9322675,True
+PD/test/Apple Scab Leaf/apples_apple-scab_02_thm.jpg,0,manzana_sarna,5,5,calabaza_oidio,0.8275985,False
+PD/test/Apple Scab Leaf/apples_apple-scab_10_zoom.jpg,0,manzana_sarna,5,5,calabaza_oidio,0.9592802,False
+PD/test/Corn Gray leaf spot/IMG_42231.jpg,1,maiz_mancha_gris,5,0,manzana_sarna,0.5146984,False
+PD/test/Corn Gray leaf spot/rsz0803Figure6.jpg,1,maiz_mancha_gris,5,5,calabaza_oidio,0.8917484,False
+"PD/test/Corn Gray leaf spot/show_picture.asp?id=aaaaaaaaaaogcqq&w2=420&h2=378&clip=center,420,378&meta=0.jpg",1,maiz_mancha_gris,5,9,tomate_moho,0.7206144,False
+PD/test/Corn Gray leaf spot/strom5.jpg,1,maiz_mancha_gris,5,1,maiz_mancha_gris,0.9997534,True
+PD/test/grape leaf black rot/03gb.jpg,2,uva_podredumbre_negra,5,2,uva_podredumbre_negra,0.44041887,True
+PD/test/grape leaf black rot/35589125035_662dd5b258_b.jpg,2,uva_podredumbre_negra,5,0,manzana_sarna,0.6278771,False
+PD/test/grape leaf black rot/5-29black-rot-chardRR.jpg,2,uva_podredumbre_negra,5,2,uva_podredumbre_negra,0.94348055,True
+PD/test/grape leaf black rot/Black%20rot%20on%20foliage.jpg,2,uva_podredumbre_negra,5,0,manzana_sarna,0.5967833,False
+PD/test/grape leaf black rot/Black%20rot%20on%20foliage2.jpg,2,uva_podredumbre_negra,5,0,manzana_sarna,0.5959465,False
+PD/test/grape leaf black rot/brleaf2_zoom.jpg,2,uva_podredumbre_negra,5,1,maiz_mancha_gris,0.53426504,False
+PD/test/grape leaf black rot/grape_F15a.jpg,2,uva_podredumbre_negra,5,10,tomate_septoria,0.7217074,False
+PD/test/grape leaf black rot/piano%20gully%20spray%20seed%20damage%2006%20%289%29.JPG.jpg,2,uva_podredumbre_negra,5,5,calabaza_oidio,0.37317276,False
+PD/test/Potato leaf early blight/3023.jpg,3,papa_tizon_temprano,5,0,manzana_sarna,0.62732476,False
+PD/test/Potato leaf early blight/backus-056-potato-blight.jpg,3,papa_tizon_temprano,5,3,papa_tizon_temprano,0.5095119,True
+PD/test/Potato leaf early blight/early-blight-alternaria-alternata-leaf-spotting-on-potato-leaf-X91XJE.jpg,3,papa_tizon_temprano,5,3,papa_tizon_temprano,0.97230476,True
+PD/test/Potato leaf early blight/early-blight-or-target-spot-alternaria-solani-lesions-on-a-tomato-AXK6AY.jpg,3,papa_tizon_temprano,5,3,papa_tizon_temprano,0.7474029,True
+PD/test/Potato leaf early blight/earlyblightpotato.jpg,3,papa_tizon_temprano,5,4,papa_tizon_tardio,0.9722364,False
+PD/test/Potato leaf early blight/potato-blight-phytophthora-infestans-close-up-of-upper-surface-of-BMMRXC.jpg,3,papa_tizon_temprano,5,4,papa_tizon_tardio,0.9994011,False
+PD/test/Potato leaf early blight/potato-early-blight-alternaria-alternata-lesion-on-a-potato-leaf-a1w1em.jpg,3,papa_tizon_temprano,5,10,tomate_septoria,0.533339,False
+PD/test/Potato leaf early blight/potatobd001.jpg,3,papa_tizon_temprano,5,6,tomate_mancha_bacteriana,0.69549185,False
+PD/test/Potato leaf late blight/1421_0.jpeg?itok=FMtmgePj.jpg,4,papa_tizon_tardio,5,4,papa_tizon_tardio,0.9630514,True
+PD/test/Potato leaf late blight/20090710-lateblight.jpg,4,papa_tizon_tardio,5,8,tomate_tizon_tardio,0.75220865,False
+PD/test/Potato leaf late blight/2540_600.jpg,4,papa_tizon_tardio,5,7,tomate_tizon_temprano,0.46405905,False
+PD/test/Potato leaf late blight/5816740026_d42ef24413_Phytophthora-Infestans.jpg,4,papa_tizon_tardio,5,8,tomate_tizon_tardio,0.9488021,False
+PD/test/Potato leaf late blight/B2750109-Late_blight_on_a_potato_plant-SPL.jpg,4,papa_tizon_tardio,5,5,calabaza_oidio,0.8244038,False
+PD/test/Potato leaf late blight/LateBlight04.jpg,4,papa_tizon_tardio,5,3,papa_tizon_temprano,0.8477701,False
+PD/test/Potato leaf late blight/irish-blight-symptoms-on-potato-leaves-atmf8b.jpg,4,papa_tizon_tardio,5,10,tomate_septoria,0.9665837,False
+PD/test/Potato leaf late blight/potato-late-blight.jpg,4,papa_tizon_tardio,5,8,tomate_tizon_tardio,0.5950027,False
+PD/test/Squash Powdery mildew leaf/Powdery-Mildew-on-squash.jpg,5,calabaza_oidio,5,5,calabaza_oidio,0.8941766,True
+PD/test/Squash Powdery mildew leaf/powdery-mildew-erysiphe-plantani-on-young-sycamore-leaves-b774tm.jpg,5,calabaza_oidio,5,5,calabaza_oidio,0.5869257,True
+PD/test/Squash Powdery mildew leaf/powdery-mildew-on-pumpkin-leaves-close-up-2.jpg,5,calabaza_oidio,5,5,calabaza_oidio,0.9931559,True
+PD/test/Squash Powdery mildew leaf/powdery-mildew-sphaerotheca-fuliginea-infection-on-pumpkin-leaves-ajdkkx.jpg,5,calabaza_oidio,5,5,calabaza_oidio,0.9048277,True
+PD/test/Squash Powdery mildew leaf/squash-leave-w-powd-mild.jpg,5,calabaza_oidio,5,5,calabaza_oidio,0.86733705,True
+PD/test/Squash Powdery mildew leaf/surface.jpg,5,calabaza_oidio,5,5,calabaza_oidio,0.97773105,True
+PD/test/Tomato leaf bacterial spot/%2320+Bacterial+Spot+and+Speck.jpg,6,tomate_mancha_bacteriana,5,10,tomate_septoria,0.56661195,False
+PD/test/Tomato leaf bacterial spot/07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg,6,tomate_mancha_bacteriana,5,6,tomate_mancha_bacteriana,0.68748313,True
+PD/test/Tomato leaf bacterial spot/Bacterial_spots563.jpg,6,tomate_mancha_bacteriana,5,3,papa_tizon_temprano,0.7030846,False
+PD/test/Tomato leaf bacterial spot/Tom_Bact3.jpg,6,tomate_mancha_bacteriana,5,10,tomate_septoria,0.63571686,False
+PD/test/Tomato leaf bacterial spot/Tom_Bact7.jpg,6,tomate_mancha_bacteriana,5,10,tomate_septoria,0.99649006,False
+PD/test/Tomato leaf bacterial spot/Tomato%2BBacterial%2BSpot%2Bon%2BLeaves.jpg,6,tomate_mancha_bacteriana,5,1,maiz_mancha_gris,0.53523237,False
+PD/test/Tomato leaf bacterial spot/bact-spot-fig-1.jpg,6,tomate_mancha_bacteriana,5,9,tomate_moho,0.5454724,False
+PD/test/Tomato leaf bacterial spot/tomato_V8.jpg,6,tomate_mancha_bacteriana,5,9,tomate_moho,0.9688738,False
+PD/test/Tomato leaf bacterial spot/tomato_bacterial-speck_01_zoom.jpg,6,tomate_mancha_bacteriana,5,10,tomate_septoria,0.9184651,False
+PD/test/Tomato Early blight leaf/039b47d574bc4bb8a14259a1cd96a741.jpg,7,tomate_tizon_temprano,5,4,papa_tizon_tardio,0.4656077,False
+PD/test/Tomato Early blight leaf/100983448.jpg,7,tomate_tizon_temprano,5,7,tomate_tizon_temprano,0.9829539,True
+PD/test/Tomato Early blight leaf/1234080-Early-Blight.jpg,7,tomate_tizon_temprano,5,3,papa_tizon_temprano,0.87133265,False
+PD/test/Tomato Early blight leaf/Shoemaker_7068.JPG.jpg,7,tomate_tizon_temprano,5,2,uva_podredumbre_negra,0.3401672,False
+PD/test/Tomato Early blight leaf/bugs-and-blight-061.jpg,7,tomate_tizon_temprano,5,9,tomate_moho,0.4616124,False
+PD/test/Tomato Early blight leaf/dscn3175.jpg,7,tomate_tizon_temprano,5,7,tomate_tizon_temprano,0.37961006,True
+PD/test/Tomato Early blight leaf/early_blight1-150x150.jpg,7,tomate_tizon_temprano,5,7,tomate_tizon_temprano,0.34973288,True
+PD/test/Tomato Early blight leaf/earlyblight21_.jpg,7,tomate_tizon_temprano,5,10,tomate_septoria,0.70203024,False
+PD/test/Tomato Early blight leaf/tomato_early-blight_01_zoom.jpg,7,tomate_tizon_temprano,5,0,manzana_sarna,0.9601043,False
+PD/test/Tomato leaf late blight/110822-206-Tomato-blight.jpg,8,tomate_tizon_tardio,5,4,papa_tizon_tardio,0.99983096,False
+PD/test/Tomato leaf late blight/18c.jpg,8,tomate_tizon_tardio,5,4,papa_tizon_tardio,0.9999683,False
+PD/test/Tomato leaf late blight/636368370164094909-late-blight-15-.jpg,8,tomate_tizon_tardio,5,8,tomate_tizon_tardio,0.54797137,True
+PD/test/Tomato leaf late blight/70.jpg,8,tomate_tizon_tardio,5,7,tomate_tizon_temprano,0.9197729,False
+PD/test/Tomato leaf late blight/E%29Tomato-late-blight-foliar.jpg,8,tomate_tizon_tardio,5,4,papa_tizon_tardio,0.60785824,False
+PD/test/Tomato leaf late blight/IMG_5808.jpg,8,tomate_tizon_tardio,5,0,manzana_sarna,0.96697146,False
+PD/test/Tomato leaf late blight/LateBlt09_06.jpg,8,tomate_tizon_tardio,5,9,tomate_moho,0.7894537,False
+PD/test/Tomato leaf late blight/dsc_8148cs.jpg,8,tomate_tizon_tardio,5,4,papa_tizon_tardio,0.7489093,False
+PD/test/Tomato leaf late blight/image.jpg,8,tomate_tizon_tardio,5,5,calabaza_oidio,0.59042317,False
+PD/test/Tomato leaf late blight/late_blight_tomato_leaf_spore1x1200.jpg,8,tomate_tizon_tardio,5,9,tomate_moho,0.95448047,False
+PD/test/Tomato mold leaf/49%20Leafmold%20Bottom.jpg,9,tomate_moho,5,4,papa_tizon_tardio,0.89724827,False
+PD/test/Tomato mold leaf/50%20Leafmold%20Top.jpg,9,tomate_moho,5,6,tomate_mancha_bacteriana,0.51107264,False
+PD/test/Tomato mold leaf/BIGSD.jpg,9,tomate_moho,5,9,tomate_moho,0.8871801,True
+PD/test/Tomato mold leaf/black_leaf_mold_in_zina_tina.jpg,9,tomate_moho,5,0,manzana_sarna,0.5314106,False
+PD/test/Tomato mold leaf/dscn6689.jpg,9,tomate_moho,5,4,papa_tizon_tardio,0.5273181,False
+PD/test/Tomato mold leaf/fungus-univ-of-minnesoeta.jpg,9,tomate_moho,5,5,calabaza_oidio,0.6187321,False
+PD/test/Tomato Septoria leaf spot/0.jpg,10,tomate_septoria,5,4,papa_tizon_tardio,0.70496935,False
+PD/test/Tomato Septoria leaf spot/2STEM.jpg,10,tomate_septoria,5,10,tomate_septoria,0.9788504,True
+PD/test/Tomato Septoria leaf spot/2septoria-tomato.jpg,10,tomate_septoria,5,3,papa_tizon_temprano,0.9893156,False
+PD/test/Tomato Septoria leaf spot/55830b60a7cf2.image.jpg,10,tomate_septoria,5,7,tomate_tizon_temprano,0.59948987,False
+PD/test/Tomato Septoria leaf spot/6134794031202304.jpeg.jpg,10,tomate_septoria,5,0,manzana_sarna,0.48351645,False
+PD/test/Tomato Septoria leaf spot/636227737977191231-septoria-leaf-spot-VT.jpg,10,tomate_septoria,5,7,tomate_tizon_temprano,0.9830019,False
+PD/test/Tomato Septoria leaf spot/6447731_orig.jpg,10,tomate_septoria,5,5,calabaza_oidio,0.51955307,False
+PD/test/Tomato Septoria leaf spot/7-17-Photo3_Septoria-MARY.jpg,10,tomate_septoria,5,10,tomate_septoria,0.5072946,True
+PD/test/Tomato Septoria leaf spot/RARZ4.jpg,10,tomate_septoria,5,9,tomate_moho,0.91912264,False
+PD/test/Tomato Septoria leaf spot/early-blight-septoria-ls-fig-3.jpg,10,tomate_septoria,5,5,calabaza_oidio,0.54704374,False
+PD/test/Tomato Septoria leaf spot/sept4disease-019.jpg,10,tomate_septoria,5,2,uva_podredumbre_negra,0.92636824,False
+PD/test/Tomato leaf mosaic virus/9511.img.jpg,11,tomate_mosaico,5,7,tomate_tizon_temprano,0.5757616,False
+PD/test/Tomato leaf mosaic virus/D%29AlfMov.jpg,11,tomate_mosaico,5,9,tomate_moho,0.68389446,False
+PD/test/Tomato leaf mosaic virus/Tomato-Mosaic-1wdr2jx-300x225.jpg,11,tomate_mosaico,5,5,calabaza_oidio,0.96472675,False
+PD/test/Tomato leaf mosaic virus/everystockphoto-21099455-l.jpg,11,tomate_mosaico,5,5,calabaza_oidio,0.99181783,False
+PD/test/Tomato leaf mosaic virus/ill-tomato-of-tomato-mosaic-virus-DBE17N.jpg,11,tomate_mosaico,5,0,manzana_sarna,0.7030484,False
+PD/test/Tomato leaf mosaic virus/page_2.jpg,11,tomate_mosaico,5,9,tomate_moho,0.6560812,False
+PD/test/Tomato leaf mosaic virus/tmv-tomato-34.jpg,11,tomate_mosaico,5,2,uva_podredumbre_negra,0.5046592,False
+PD/test/Tomato leaf mosaic virus/tmv-tomato-9.jpg,11,tomate_mosaico,5,5,calabaza_oidio,0.88117665,False
+PD/test/Tomato leaf mosaic virus/toma_TMV.jpg,11,tomate_mosaico,5,10,tomate_septoria,0.90674186,False
+PD/test/Tomato leaf mosaic virus/tomato_virus_04_zoom.jpg,11,tomate_mosaico,5,7,tomate_tizon_temprano,0.7286814,False
+PD/test/Apple Scab Leaf/052609%20Hartman%20Crabapple%20scab%20single%20leaf.JPG.jpg,0,manzana_sarna,20,0,manzana_sarna,0.9982699,True
+PD/test/Apple Scab Leaf/1b321015-6e33-4f18-aade-888f4383fe92.jpeg.jpg,0,manzana_sarna,20,4,papa_tizon_tardio,0.59272486,False
+PD/test/Apple Scab Leaf/28-500x375.jpg,0,manzana_sarna,20,4,papa_tizon_tardio,0.8160656,False
+PD/test/Apple Scab Leaf/816.jpg,0,manzana_sarna,20,10,tomate_septoria,0.9007234,False
+PD/test/Apple Scab Leaf/apple%20scab%20leaf.jpg,0,manzana_sarna,20,3,papa_tizon_temprano,0.9999664,False
+PD/test/Apple Scab Leaf/apple%20scabnew.jpg,0,manzana_sarna,20,9,tomate_moho,0.59891367,False
+PD/test/Apple Scab Leaf/apple-scab-5366820.jpg,0,manzana_sarna,20,0,manzana_sarna,0.77273446,True
+PD/test/Apple Scab Leaf/apples_apple-scab_01_zoom.jpg,0,manzana_sarna,20,0,manzana_sarna,0.5150799,True
+PD/test/Apple Scab Leaf/apples_apple-scab_02_thm.jpg,0,manzana_sarna,20,3,papa_tizon_temprano,0.4138103,False
+PD/test/Apple Scab Leaf/apples_apple-scab_10_zoom.jpg,0,manzana_sarna,20,5,calabaza_oidio,0.5879731,False
+PD/test/Corn Gray leaf spot/IMG_42231.jpg,1,maiz_mancha_gris,20,0,manzana_sarna,0.56133485,False
+PD/test/Corn Gray leaf spot/rsz0803Figure6.jpg,1,maiz_mancha_gris,20,6,tomate_mancha_bacteriana,0.47103444,False
+"PD/test/Corn Gray leaf spot/show_picture.asp?id=aaaaaaaaaaogcqq&w2=420&h2=378&clip=center,420,378&meta=0.jpg",1,maiz_mancha_gris,20,1,maiz_mancha_gris,0.83464825,True
+PD/test/Corn Gray leaf spot/strom5.jpg,1,maiz_mancha_gris,20,1,maiz_mancha_gris,0.99884355,True
+PD/test/grape leaf black rot/03gb.jpg,2,uva_podredumbre_negra,20,2,uva_podredumbre_negra,0.5088872,True
+PD/test/grape leaf black rot/35589125035_662dd5b258_b.jpg,2,uva_podredumbre_negra,20,10,tomate_septoria,0.5065818,False
+PD/test/grape leaf black rot/5-29black-rot-chardRR.jpg,2,uva_podredumbre_negra,20,2,uva_podredumbre_negra,0.4361884,True
+PD/test/grape leaf black rot/Black%20rot%20on%20foliage.jpg,2,uva_podredumbre_negra,20,2,uva_podredumbre_negra,0.45770288,True
+PD/test/grape leaf black rot/Black%20rot%20on%20foliage2.jpg,2,uva_podredumbre_negra,20,2,uva_podredumbre_negra,0.7476379,True
+PD/test/grape leaf black rot/brleaf2_zoom.jpg,2,uva_podredumbre_negra,20,1,maiz_mancha_gris,0.32807478,False
+PD/test/grape leaf black rot/grape_F15a.jpg,2,uva_podredumbre_negra,20,10,tomate_septoria,0.8076005,False
+PD/test/grape leaf black rot/piano%20gully%20spray%20seed%20damage%2006%20%289%29.JPG.jpg,2,uva_podredumbre_negra,20,2,uva_podredumbre_negra,0.7945751,True
+PD/test/Potato leaf early blight/3023.jpg,3,papa_tizon_temprano,20,3,papa_tizon_temprano,0.401049,True
+PD/test/Potato leaf early blight/backus-056-potato-blight.jpg,3,papa_tizon_temprano,20,3,papa_tizon_temprano,0.75657815,True
+PD/test/Potato leaf early blight/early-blight-alternaria-alternata-leaf-spotting-on-potato-leaf-X91XJE.jpg,3,papa_tizon_temprano,20,3,papa_tizon_temprano,0.9983298,True
+PD/test/Potato leaf early blight/early-blight-or-target-spot-alternaria-solani-lesions-on-a-tomato-AXK6AY.jpg,3,papa_tizon_temprano,20,3,papa_tizon_temprano,0.96989596,True
+PD/test/Potato leaf early blight/earlyblightpotato.jpg,3,papa_tizon_temprano,20,4,papa_tizon_tardio,0.8889853,False
+PD/test/Potato leaf early blight/potato-blight-phytophthora-infestans-close-up-of-upper-surface-of-BMMRXC.jpg,3,papa_tizon_temprano,20,4,papa_tizon_tardio,0.9864009,False
+PD/test/Potato leaf early blight/potato-early-blight-alternaria-alternata-lesion-on-a-potato-leaf-a1w1em.jpg,3,papa_tizon_temprano,20,3,papa_tizon_temprano,0.73111784,True
+PD/test/Potato leaf early blight/potatobd001.jpg,3,papa_tizon_temprano,20,6,tomate_mancha_bacteriana,0.84297305,False
+PD/test/Potato leaf late blight/1421_0.jpeg?itok=FMtmgePj.jpg,4,papa_tizon_tardio,20,4,papa_tizon_tardio,0.6606269,True
+PD/test/Potato leaf late blight/20090710-lateblight.jpg,4,papa_tizon_tardio,20,8,tomate_tizon_tardio,0.9814982,False
+PD/test/Potato leaf late blight/2540_600.jpg,4,papa_tizon_tardio,20,8,tomate_tizon_tardio,0.8900583,False
+PD/test/Potato leaf late blight/5816740026_d42ef24413_Phytophthora-Infestans.jpg,4,papa_tizon_tardio,20,8,tomate_tizon_tardio,0.9960582,False
+PD/test/Potato leaf late blight/B2750109-Late_blight_on_a_potato_plant-SPL.jpg,4,papa_tizon_tardio,20,3,papa_tizon_temprano,0.89602077,False
+PD/test/Potato leaf late blight/LateBlight04.jpg,4,papa_tizon_tardio,20,3,papa_tizon_temprano,0.93892336,False
+PD/test/Potato leaf late blight/irish-blight-symptoms-on-potato-leaves-atmf8b.jpg,4,papa_tizon_tardio,20,8,tomate_tizon_tardio,0.5859882,False
+PD/test/Potato leaf late blight/potato-late-blight.jpg,4,papa_tizon_tardio,20,8,tomate_tizon_tardio,0.9853221,False
+PD/test/Squash Powdery mildew leaf/Powdery-Mildew-on-squash.jpg,5,calabaza_oidio,20,5,calabaza_oidio,0.8485255,True
+PD/test/Squash Powdery mildew leaf/powdery-mildew-erysiphe-plantani-on-young-sycamore-leaves-b774tm.jpg,5,calabaza_oidio,20,8,tomate_tizon_tardio,0.42379782,False
+PD/test/Squash Powdery mildew leaf/powdery-mildew-on-pumpkin-leaves-close-up-2.jpg,5,calabaza_oidio,20,5,calabaza_oidio,0.88955003,True
+PD/test/Squash Powdery mildew leaf/powdery-mildew-sphaerotheca-fuliginea-infection-on-pumpkin-leaves-ajdkkx.jpg,5,calabaza_oidio,20,3,papa_tizon_temprano,0.5260293,False
+PD/test/Squash Powdery mildew leaf/squash-leave-w-powd-mild.jpg,5,calabaza_oidio,20,5,calabaza_oidio,0.56341016,True
+PD/test/Squash Powdery mildew leaf/surface.jpg,5,calabaza_oidio,20,5,calabaza_oidio,0.9632824,True
+PD/test/Tomato leaf bacterial spot/%2320+Bacterial+Spot+and+Speck.jpg,6,tomate_mancha_bacteriana,20,11,tomate_mosaico,0.6090631,False
+PD/test/Tomato leaf bacterial spot/07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg,6,tomate_mancha_bacteriana,20,6,tomate_mancha_bacteriana,0.7436449,True
+PD/test/Tomato leaf bacterial spot/Bacterial_spots563.jpg,6,tomate_mancha_bacteriana,20,3,papa_tizon_temprano,0.8847615,False
+PD/test/Tomato leaf bacterial spot/Tom_Bact3.jpg,6,tomate_mancha_bacteriana,20,10,tomate_septoria,0.3142486,False
+PD/test/Tomato leaf bacterial spot/Tom_Bact7.jpg,6,tomate_mancha_bacteriana,20,10,tomate_septoria,0.9621953,False
+PD/test/Tomato leaf bacterial spot/Tomato%2BBacterial%2BSpot%2Bon%2BLeaves.jpg,6,tomate_mancha_bacteriana,20,7,tomate_tizon_temprano,0.49682325,False
+PD/test/Tomato leaf bacterial spot/bact-spot-fig-1.jpg,6,tomate_mancha_bacteriana,20,9,tomate_moho,0.50302655,False
+PD/test/Tomato leaf bacterial spot/tomato_V8.jpg,6,tomate_mancha_bacteriana,20,9,tomate_moho,0.729958,False
+PD/test/Tomato leaf bacterial spot/tomato_bacterial-speck_01_zoom.jpg,6,tomate_mancha_bacteriana,20,10,tomate_septoria,0.9872606,False
+PD/test/Tomato Early blight leaf/039b47d574bc4bb8a14259a1cd96a741.jpg,7,tomate_tizon_temprano,20,4,papa_tizon_tardio,0.32217827,False
+PD/test/Tomato Early blight leaf/100983448.jpg,7,tomate_tizon_temprano,20,7,tomate_tizon_temprano,0.9419647,True
+PD/test/Tomato Early blight leaf/1234080-Early-Blight.jpg,7,tomate_tizon_temprano,20,3,papa_tizon_temprano,0.9342816,False
+PD/test/Tomato Early blight leaf/Shoemaker_7068.JPG.jpg,7,tomate_tizon_temprano,20,2,uva_podredumbre_negra,0.34999615,False
+PD/test/Tomato Early blight leaf/bugs-and-blight-061.jpg,7,tomate_tizon_temprano,20,11,tomate_mosaico,0.9691498,False
+PD/test/Tomato Early blight leaf/dscn3175.jpg,7,tomate_tizon_temprano,20,7,tomate_tizon_temprano,0.69373053,True
+PD/test/Tomato Early blight leaf/early_blight1-150x150.jpg,7,tomate_tizon_temprano,20,7,tomate_tizon_temprano,0.50898993,True
+PD/test/Tomato Early blight leaf/earlyblight21_.jpg,7,tomate_tizon_temprano,20,10,tomate_septoria,0.6666429,False
+PD/test/Tomato Early blight leaf/tomato_early-blight_01_zoom.jpg,7,tomate_tizon_temprano,20,0,manzana_sarna,0.89959294,False
+PD/test/Tomato leaf late blight/110822-206-Tomato-blight.jpg,8,tomate_tizon_tardio,20,4,papa_tizon_tardio,0.99896646,False
+PD/test/Tomato leaf late blight/18c.jpg,8,tomate_tizon_tardio,20,4,papa_tizon_tardio,0.99885476,False
+PD/test/Tomato leaf late blight/636368370164094909-late-blight-15-.jpg,8,tomate_tizon_tardio,20,8,tomate_tizon_tardio,0.8766888,True
+PD/test/Tomato leaf late blight/70.jpg,8,tomate_tizon_tardio,20,7,tomate_tizon_temprano,0.9656213,False
+PD/test/Tomato leaf late blight/E%29Tomato-late-blight-foliar.jpg,8,tomate_tizon_tardio,20,8,tomate_tizon_tardio,0.4813092,True
+PD/test/Tomato leaf late blight/IMG_5808.jpg,8,tomate_tizon_tardio,20,0,manzana_sarna,0.74090195,False
+PD/test/Tomato leaf late blight/LateBlt09_06.jpg,8,tomate_tizon_tardio,20,11,tomate_mosaico,0.4822275,False
+PD/test/Tomato leaf late blight/dsc_8148cs.jpg,8,tomate_tizon_tardio,20,4,papa_tizon_tardio,0.6909853,False
+PD/test/Tomato leaf late blight/image.jpg,8,tomate_tizon_tardio,20,8,tomate_tizon_tardio,0.9099429,True
+PD/test/Tomato leaf late blight/late_blight_tomato_leaf_spore1x1200.jpg,8,tomate_tizon_tardio,20,8,tomate_tizon_tardio,0.9207415,True
+PD/test/Tomato mold leaf/49%20Leafmold%20Bottom.jpg,9,tomate_moho,20,6,tomate_mancha_bacteriana,0.559224,False
+PD/test/Tomato mold leaf/50%20Leafmold%20Top.jpg,9,tomate_moho,20,6,tomate_mancha_bacteriana,0.9119879,False
+PD/test/Tomato mold leaf/BIGSD.jpg,9,tomate_moho,20,11,tomate_mosaico,0.7128341,False
+PD/test/Tomato mold leaf/black_leaf_mold_in_zina_tina.jpg,9,tomate_moho,20,7,tomate_tizon_temprano,0.54854447,False
+PD/test/Tomato mold leaf/dscn6689.jpg,9,tomate_moho,20,4,papa_tizon_tardio,0.41742015,False
+PD/test/Tomato mold leaf/fungus-univ-of-minnesoeta.jpg,9,tomate_moho,20,7,tomate_tizon_temprano,0.5392197,False
+PD/test/Tomato Septoria leaf spot/0.jpg,10,tomate_septoria,20,4,papa_tizon_tardio,0.54153615,False
+PD/test/Tomato Septoria leaf spot/2STEM.jpg,10,tomate_septoria,20,10,tomate_septoria,0.71626586,True
+PD/test/Tomato Septoria leaf spot/2septoria-tomato.jpg,10,tomate_septoria,20,3,papa_tizon_temprano,0.9968471,False
+PD/test/Tomato Septoria leaf spot/55830b60a7cf2.image.jpg,10,tomate_septoria,20,7,tomate_tizon_temprano,0.7215003,False
+PD/test/Tomato Septoria leaf spot/6134794031202304.jpeg.jpg,10,tomate_septoria,20,5,calabaza_oidio,0.4879461,False
+PD/test/Tomato Septoria leaf spot/636227737977191231-septoria-leaf-spot-VT.jpg,10,tomate_septoria,20,7,tomate_tizon_temprano,0.9361163,False
+PD/test/Tomato Septoria leaf spot/6447731_orig.jpg,10,tomate_septoria,20,10,tomate_septoria,0.3319995,True
+PD/test/Tomato Septoria leaf spot/7-17-Photo3_Septoria-MARY.jpg,10,tomate_septoria,20,10,tomate_septoria,0.59809154,True
+PD/test/Tomato Septoria leaf spot/RARZ4.jpg,10,tomate_septoria,20,9,tomate_moho,0.55449843,False
+PD/test/Tomato Septoria leaf spot/early-blight-septoria-ls-fig-3.jpg,10,tomate_septoria,20,10,tomate_septoria,0.44907275,True
+PD/test/Tomato Septoria leaf spot/sept4disease-019.jpg,10,tomate_septoria,20,10,tomate_septoria,0.8007231,True
+PD/test/Tomato leaf mosaic virus/9511.img.jpg,11,tomate_mosaico,20,7,tomate_tizon_temprano,0.7001754,False
+PD/test/Tomato leaf mosaic virus/D%29AlfMov.jpg,11,tomate_mosaico,20,9,tomate_moho,0.4301037,False
+PD/test/Tomato leaf mosaic virus/Tomato-Mosaic-1wdr2jx-300x225.jpg,11,tomate_mosaico,20,9,tomate_moho,0.6603857,False
+PD/test/Tomato leaf mosaic virus/everystockphoto-21099455-l.jpg,11,tomate_mosaico,20,5,calabaza_oidio,0.857543,False
+PD/test/Tomato leaf mosaic virus/ill-tomato-of-tomato-mosaic-virus-DBE17N.jpg,11,tomate_mosaico,20,11,tomate_mosaico,0.6883133,True
+PD/test/Tomato leaf mosaic virus/page_2.jpg,11,tomate_mosaico,20,11,tomate_mosaico,0.97520655,True
+PD/test/Tomato leaf mosaic virus/tmv-tomato-34.jpg,11,tomate_mosaico,20,10,tomate_septoria,0.29599226,False
+PD/test/Tomato leaf mosaic virus/tmv-tomato-9.jpg,11,tomate_mosaico,20,5,calabaza_oidio,0.6000125,False
+PD/test/Tomato leaf mosaic virus/toma_TMV.jpg,11,tomate_mosaico,20,10,tomate_septoria,0.6217588,False
+PD/test/Tomato leaf mosaic virus/tomato_virus_04_zoom.jpg,11,tomate_mosaico,20,11,tomate_mosaico,0.72699785,True

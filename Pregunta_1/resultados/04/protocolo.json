@@ -1,0 +1,46 @@
+{
+  "clases": [
+    "manzana_sarna",
+    "maiz_mancha_gris",
+    "uva_podredumbre_negra",
+    "papa_tizon_temprano",
+    "papa_tizon_tardio",
+    "calabaza_oidio",
+    "tomate_mancha_bacteriana",
+    "tomate_tizon_temprano",
+    "tomate_tizon_tardio",
+    "tomate_moho",
+    "tomate_septoria",
+    "tomate_mosaico"
+  ],
+  "entradas_sha256": {
+    "datos": "b23d4702890901a201923c82288b1a1e85ccfd256591a74b21ca451bbc1fd023",
+    "CNN": "a7a45862cb180d19a4ae7c2ee403ab999619f8b35b42ec145319daca646c5708",
+    "ResNet18": "e58d7048c02cd9dd23bf35be81ca153f74531375c442ee12255a447a014a66db"
+  },
+  "epocas": {
+    "CNN": 14,
+    "ResNet18": 10
+  },
+  "particion": "test",
+  "k": 0,
+  "fotos": {
+    "PV": 2150,
+    "PD": 99
+  },
+  "resolucion": 224,
+  "media": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "desv": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "pytorch": "2.14.1+cpu",
+  "torchvision": "0.29.1+cpu",
+  "regla": "argmax",
+  "brecha": "100 * (PV - PD)"
+}

@@ -1,0 +1,31 @@
+{
+  "entradas": {
+    "datos": "b23d4702890901a201923c82288b1a1e85ccfd256591a74b21ca451bbc1fd023",
+    "CNN": "a7a45862cb180d19a4ae7c2ee403ab999619f8b35b42ec145319daca646c5708",
+    "ResNet18": "e58d7048c02cd9dd23bf35be81ca153f74531375c442ee12255a447a014a66db"
+  },
+  "objetivo": "clase predicha, antes de softmax",
+  "umbral_rgb": 20,
+  "capas": {
+    "CNN": "features[-1]",
+    "ResNet18": "layer4"
+  },
+  "semilla": 42,
+  "clases": [
+    "manzana_sarna",
+    "maiz_mancha_gris",
+    "uva_podredumbre_negra",
+    "papa_tizon_temprano",
+    "papa_tizon_tardio",
+    "calabaza_oidio",
+    "tomate_mancha_bacteriana",
+    "tomate_tizon_temprano",
+    "tomate_tizon_tardio",
+    "tomate_moho",
+    "tomate_septoria",
+    "tomate_mosaico"
+  ],
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "lote": 8
+}

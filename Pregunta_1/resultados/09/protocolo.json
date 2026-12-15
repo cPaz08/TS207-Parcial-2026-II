@@ -1,0 +1,36 @@
+{
+  "entradas": {
+    "pruebas": "1db6a785dab32c7e216361bcc1eec795856ef3abbe21dd4c6e98734874b9828e",
+    "datos": "b23d4702890901a201923c82288b1a1e85ccfd256591a74b21ca451bbc1fd023",
+    "CNN": "a7a45862cb180d19a4ae7c2ee403ab999619f8b35b42ec145319daca646c5708",
+    "ResNet18": "e58d7048c02cd9dd23bf35be81ca153f74531375c442ee12255a447a014a66db"
+  },
+  "clases": [
+    "manzana_sarna",
+    "maiz_mancha_gris",
+    "uva_podredumbre_negra",
+    "papa_tizon_temprano",
+    "papa_tizon_tardio",
+    "calabaza_oidio",
+    "tomate_mancha_bacteriana",
+    "tomate_tizon_temprano",
+    "tomate_tizon_tardio",
+    "tomate_moho",
+    "tomate_septoria",
+    "tomate_mosaico"
+  ],
+  "ajuste": "PlantVillage val",
+  "criterio": "NLL",
+  "limites_T": [
+    0.01,
+    100
+  ],
+  "T": {
+    "CNN": 0.6052307794374111,
+    "ResNet18": 0.8734920148089851
+  },
+  "intervalos": 10,
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "n_validacion": 2139
+}

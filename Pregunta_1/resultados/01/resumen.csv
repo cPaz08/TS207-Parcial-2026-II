@@ -1,0 +1,13 @@
+clase,PD_test,PD_train,PV_test,PV_train,PV_val,PD_grupos_disponibles,apta_k20
+manzana_sarna,10,83,95,441,94,82,True
+maiz_mancha_gris,4,64,77,359,77,64,True
+uva_podredumbre_negra,8,56,176,824,180,55,True
+papa_tizon_temprano,8,106,152,700,148,98,True
+papa_tizon_tardio,8,96,152,700,148,92,True
+calabaza_oidio,6,124,275,1284,276,122,True
+tomate_mancha_bacteriana,9,100,319,1488,320,97,True
+tomate_tizon_temprano,9,78,152,700,148,74,True
+tomate_tizon_tardio,10,99,286,1336,287,93,True
+tomate_moho,6,85,144,668,140,85,True
+tomate_septoria,11,138,266,1240,265,131,True
+tomate_mosaico,10,44,56,261,56,44,True

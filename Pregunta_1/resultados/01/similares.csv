@@ -1,0 +1,36 @@
+ruta_a,ruta_b,distancia
+PD/train/Apple Scab Leaf/Apple-Scab1.jpg,PD/train/Apple Scab Leaf/applescab.jpg,0
+PD/train/grape leaf black rot/image66.jpg,PD/train/grape leaf black rot/muscals2.jpg,0
+PD/train/Potato leaf early blight/14321627273_58d893c3e2_potato-plant.jpg,PD/train/Potato leaf late blight/14321627273_58d893c3e2_b.jpg,0
+PD/train/Potato leaf early blight/45035_1.jpg,PD/train/Potato leaf late blight/Late+blight+on+potato.jpg,0
+PD/train/Potato leaf late blight/LB_potato_leaf_topside.jpg,PD/train/Potato leaf late blight/PotatoLateBlight2.jpg,2
+PD/train/Potato leaf late blight/b3a52d4eda0deedc34260c4dee847a5b.jpg,PD/train/Potato leaf late blight/early_blight.jpg,0
+PD/train/Squash Powdery mildew leaf/6c460a55e7e8607e922d98e1416448d4.jpg,PD/train/Squash Powdery mildew leaf/Aug+16+2010+051.jpg,0
+PD/train/Squash Powdery mildew leaf/squash-plant-identification-squash-powdery-mildew-garden-squash-varieties-pictures.jpg,PD/train/Squash Powdery mildew leaf/squash-powdery-mildew.jpg,0
+PD/train/Tomato leaf bacterial spot/BCH%20medium%20thumbnail%20for%20upload%20%2814%29.jpg,PD/train/Tomato leaf bacterial spot/BCH%20small%20thumbnail%20for%20upload%20%2814%29.jpg,0
+PD/train/Tomato leaf bacterial spot/Figure-1-6.jpg,PD/train/Tomato leaf bacterial spot/bacterialspottomato2.jpg,0
+PD/train/Tomato leaf bacterial spot/bacterial-canker3x2400-2ia1kgd.jpg,PD/test/Tomato leaf bacterial spot/07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg,0
+PD/train/Potato leaf late blight/Symptom_potato_late_blight.jpg,PD/train/Tomato Early blight leaf/126689-004-D622CD2F.jpg,0
+PD/train/Potato leaf early blight/36-early-blight-concentric-rings.jpg,PD/train/Tomato Early blight leaf/EBTomato.jpg,0
+PD/train/Tomato Early blight leaf/Early-bligh_t.jpg,PD/train/Tomato Early blight leaf/Early-blight.jpg,0
+PD/train/Potato leaf early blight/2OBH_29_Gardening_early_blight.jpg,PD/train/Tomato Early blight leaf/Early_Blight_of_Tomato1687.jpg,2
+PD/train/Potato leaf early blight/36-early-blight-concentric-rings.jpg,PD/train/Tomato Early blight leaf/tomatoblight.jpg,0
+PD/train/Potato leaf late blight/IMG_5813-1024x768.jpg,PD/train/Tomato leaf late blight/IMG_5813.jpg,0
+PD/train/Potato leaf early blight/Blght.jpg,PD/train/Tomato leaf late blight/LBleaf2INIA_0.jpg,0
+PD/train/Tomato leaf late blight/924977LateBlightLeaf.jpg,PD/train/Tomato leaf late blight/LateBlightLeaf.jpg,0
+PD/train/Potato leaf early blight/Early-Blight-Leaves-56a348bf3df78cf7727cb35e.jpg,PD/train/Tomato leaf late blight/Pest2369.jpg,0
+PD/train/Potato leaf early blight/backus-045-potato-blight.jpg,PD/train/Tomato leaf late blight/a7710b5901ba1f8e9759ef7576cd9f09.jpg,2
+PD/train/Tomato leaf late blight/TomatoLateBlight-3-Underside-2ebj05b-300x225.jpg,PD/train/Tomato leaf late blight/symptoms_of_late_blight.jpg2__0.jpg,0
+PD/train/Potato leaf late blight/Jessore-potato-late-blight-8-2h2fdkl.jpg,PD/train/Tomato leaf late blight/symptoms_of_late_blight_0.jpg,0
+PD/train/Potato leaf early blight/5816740026_d42ef24413_Phytophthora-Infestans.jpg,PD/train/Tomato leaf late blight/tomato-late-blight-foliar-lesions_Scot-Nelson_CC-BY-SA-2.0.jpg,0
+PD/train/Tomato Early blight leaf/p1020084s.jpg,PD/train/Tomato leaf late blight/tomato_late-blight_04_zoom.jpg,0
+PD/train/Tomato leaf late blight/late_blight1.jpg,PD/test/Tomato leaf late blight/18c.jpg,0
+PD/train/Tomato Early blight leaf/MPC105550.jpg.rendition.largest.ss.jpg,PD/train/Tomato Septoria leaf spot/MPC105550.jpg.rendition.largest.550.jpg,0
+PD/train/Tomato leaf bacterial spot/FS547-4-big.jpg,PD/train/Tomato Septoria leaf spot/Sept9-300x225.jpg,0
+PD/train/Tomato leaf bacterial spot/RyBx7MH.jpg,PD/train/Tomato Septoria leaf spot/Tomato%20bacterial%20spot%20closeup-050S.JPG.jpg,0
+PD/train/Tomato Early blight leaf/b54d0e40027ff5e90e8ba7e1e9abf9bd--garden-guide-garden-ideas.jpg,PD/train/Tomato Septoria leaf spot/b54d0e40027ff5e90e8ba7e1e9abf9bd.jpg,0
+PD/train/Potato leaf early blight/IMG_9055.JPG.jpg,PD/train/Tomato Septoria leaf spot/caf212ccf4696675469a0beaa9e57213.jpg,0
+PD/train/Tomato Septoria leaf spot/5c77186a4ea326e5495c9d03cd89ce16.jpg,PD/train/Tomato Septoria leaf spot/eb56b488e349c2de423ab6afbcc4bd5b.jpg,0
+PD/train/Tomato Septoria leaf spot/tomato-septoria-3-500x384.jpg,PD/train/Tomato Septoria leaf spot/tomato-septoria-3.jpg,0
+PD/train/Tomato Septoria leaf spot/tomato-septoria-5-500x384.jpg,PD/train/Tomato Septoria leaf spot/tomato-septoria-5.jpg,0
+PD/train/Tomato Septoria leaf spot/Septoria-Tomato.jpg,PD/train/Tomato Septoria leaf spot/tomatofactsheet.png.png,2

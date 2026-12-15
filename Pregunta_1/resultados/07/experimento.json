@@ -1,0 +1,53 @@
+{
+  "experimento": "D",
+  "entrenamiento": "PV segmentada",
+  "validacion_entrada": "PV color",
+  "zip_sha256": "b23d4702890901a201923c82288b1a1e85ccfd256591a74b21ca451bbc1fd023",
+  "semilla": 42,
+  "lote": 16,
+  "rapido": false,
+  "modelo": "58265b6135907f3964876db4e96036bf6a32a7ffc9a0e634045943360c0d3ebc",
+  "clases": [
+    "manzana_sarna",
+    "maiz_mancha_gris",
+    "uva_podredumbre_negra",
+    "papa_tizon_temprano",
+    "papa_tizon_tardio",
+    "calabaza_oidio",
+    "tomate_mancha_bacteriana",
+    "tomate_tizon_temprano",
+    "tomate_tizon_tardio",
+    "tomate_moho",
+    "tomate_septoria",
+    "tomate_mosaico"
+  ],
+  "media": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "desv": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "resolucion": 224,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "pesos_iniciales": "ResNet18_Weights.IMAGENET1K_V1",
+  "lr_fija": 0.01,
+  "lr_ajuste": 0.001,
+  "n_fija": 2,
+  "n_ajuste": 10,
+  "fase": "Ajuste fino",
+  "mejor_epoca": 5,
+  "validacion": {
+    "loss": 0.19515209973106118,
+    "acc": 0.9415614773258532,
+    "f1": 0.9422593973765355
+  },
+  "pytorch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "n_train": 10001,
+  "n_val": 2139
+}
