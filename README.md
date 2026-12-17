@@ -14,4 +14,12 @@ Con el [entorno de la pregunta 1](Pregunta_1/requirements.txt) instalado, se eje
 python Pregunta_1/run.py
 ```
 
-Para comprobar las cifras del informe sin descargar las imágenes, ejecute `python Pregunta_1/verificar.py`. El repositorio contiene la primera pregunta del parcial.
+Para comprobar las cifras del informe sin descargar las imágenes, ejecute `python Pregunta_1/verificar.py`.
+
+## Pregunta 2 · Segmentación de pólipos
+
+[Informe en PDF](Pregunta_2/informe/Pregunta_2.pdf) · [Código y protocolo](Pregunta_2/README.md) · [Resultados de referencia](Pregunta_2/resultados)
+
+La U-Net con supervisión completa obtuvo un Dice de 44,20 % en Kvasir-SEG y 27,97 % en CVC-ClinicDB. La supervisión con cajas mejoró el Dice frente al régimen de 160 máscaras reales en 1,53 puntos porcentuales en Kvasir-SEG y 0,24 en CVC-ClinicDB.
+
+Con el [entorno de la pregunta 2](Pregunta_2/requirements.txt) instalado, ejecuta `python Pregunta_2/run.py --kvasir /ruta/Kvasir-SEG.zip` desde la raíz. Para cotejar las cifras guardadas, ejecuta `python Pregunta_2/verificar.py`.

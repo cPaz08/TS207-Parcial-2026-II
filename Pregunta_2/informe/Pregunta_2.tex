@@ -1,0 +1,121 @@
+\documentclass{article}
+\usepackage{fontspec}
+\usepackage[preprint,nonatbib]{neurips_2025}
+\setmainfont{Times New Roman}
+\usepackage{graphicx,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={Segmentación de pólipos bajo supervisión débil},pdfauthor={Carlos Daniel Paz Valdivia}}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\title{Segmentación de pólipos bajo supervisión débil\\ y cambio de centro}
+\author{Carlos Daniel Paz Valdivia\\Universidad Nacional de Ingeniería, FIIS · Posgrado\\TS-207 · Examen parcial 2026-II · Pregunta 2}
+\begin{document}
+\maketitle
+\begin{abstract}
+Se comparó una U-Net entrenada en Kvasir-SEG con 800 máscaras reales, con 160 máscaras reales y con esas mismas 160 máscaras más 640 pseudomáscaras de cajas. La supervisión con cajas aportó 1,53 puntos porcentuales de Dice en Kvasir-SEG y 0,24 puntos en CVC-ClinicDB frente al entrenamiento con 160 máscaras. La supervisión completa obtuvo un Dice de 44,20\,\% en Kvasir-SEG y 27,97\,\% en CVC-ClinicDB. Las predicciones muestran omisiones en el borde lateral del campo y segmentaciones de tejido iluminado fuera del contorno anotado.
+\end{abstract}
+
+\section{Motivación y antecedentes}
+Una máscara de segmentación delimita el pólipo píxel a píxel. Una caja proporciona localización aproximada y puede obtenerse sin delinear todo el contorno. El primer objetivo del experimento es medir cuánto del rendimiento con máscaras completas se recupera al añadir cajas a un conjunto reducido de máscaras. El segundo es comprobar si esa mejora se sostiene al evaluar imágenes de un centro distinto del empleado para entrenar.
+
+Ronneberger, Fischer y Brox [1] propusieron U-Net para segmentación biomédica. Sus conexiones entre niveles permiten que el decodificador recupere información espacial conservada en el codificador. Jha et al. [2] publicaron Kvasir-SEG con imágenes, máscaras y cajas asociadas. La disponibilidad de ambas anotaciones permite simular supervisión débil sobre las mismas imágenes. Bernal et al. [3] describieron el material de colonoscopía utilizado para evaluar el resaltado de pólipos. CVC-ClinicDB permite probar los modelos en un dominio externo con otro protocolo de adquisición.
+
+\section{Datos y particiones}
+Se dividieron las 1\,000 imágenes de Kvasir-SEG en 800 de entrenamiento, 100 de validación y 100 de prueba con semilla 42. Se conservaron los identificadores de cada partición. La comprobación exige que sean disjuntas por imagen. La información disponible en el archivo usado no permite confirmar separación por paciente. Se reservó la prueba para la comparación final.
+
+CVC-ClinicDB aportó 612 fotogramas de colonoscopía y sus máscaras. Se usó una copia en PNG con los identificadores originales. El conjunto completo se reservó para inferencia externa. Todos los modelos conservaron la época seleccionada en validación de Kvasir-SEG y el mismo umbral de 0,5. Como los fotogramas de CVC-ClinicDB proceden de secuencias, el promedio por imagen describe el rendimiento por fotograma y puede dar más peso a secuencias con mayor representación.
+
+\newpage
+\section{Método}
+\subsection{Preprocesamiento y arquitectura}
+Se redimensionaron las imágenes RGB a $256\times256$ con interpolación bilineal y se escalaron a $[0,1]$. Para las máscaras JPEG de Kvasir-SEG se usó un umbral de intensidad de 128. La interpolación por vecino más cercano mantuvo la codificación binaria al redimensionar. Las máscaras de CVC-ClinicDB se llevaron a la misma codificación y resolución. Esta cuadrícula permite cuatro reducciones por factor dos y limita el costo por lote. El redimensionado directo puede deformar la relación de aspecto y reducir el detalle de las regiones pequeñas.
+
+La U-Net implementada en PyTorch usa cuatro niveles con 32, 64, 128 y 256 canales, y un cuello de botella con 512 canales. Cada bloque tiene dos convoluciones $3\times3$ con relleno y activación ReLU. En el codificador se usa max pooling $2\times2$. En el decodificador una convolución transpuesta amplía la resolución y su salida se concatena con el mapa del nivel correspondiente. La convolución final $1\times1$ entrega un logit por píxel. La sigmoide convierte el logit en probabilidad.
+
+\subsection{Regímenes de supervisión}
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Régimen & Máscaras reales & Pseudomáscaras & Imágenes\\
+\midrule
+A & 800 & 0 & 800\\
+B & 160 & 0 & 160\\
+C & 160 & 640 & 800\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+B y C compartieron exactamente los mismos 160 identificadores con máscara real. En las otras 640 imágenes de C se rellenó la unión de las cajas del JSON en el espacio original y se reescaló el resultado con vecino más cercano. El rectángulo conserva la localización aproximada y ofrece una conversión directa y verificable. Como ignora el contorno, incluye fondo cuando la lesión ocupa solo parte de la caja. Las cajas del dataset proceden de las máscaras originales. Por ello el experimento simula la disponibilidad de cajas y no mide el tiempo ni el error de dibujarlas a mano.
+
+Se usaron Adam con tasa $10^{-3}$, lote de ocho, 20 épocas y una pérdida con pesos iguales para BCE con logits y $1-\mathrm{Dice}_{\mathrm{suave}}$. En cada régimen se eligió el checkpoint de mayor Dice promedio en validación. El presupuesto por épocas produjo 2\,000 actualizaciones nominales para A y C, y 400 para B. La comparación C--B mide el efecto conjunto de añadir ejemplos con cajas y aumentar las actualizaciones disponibles. Una comparación a igual número de pasos permitiría estudiar por separado esos efectos.
+
+\subsection{Métricas}
+Se binarizó la predicción a partir de una probabilidad de 0,5. Dice e IoU se calcularon para el primer plano de cada imagen y luego se promediaron. La precisión y el recall se calcularon agregando los conteos de todos los píxeles del conjunto. Dice es $2TP/(2TP+FP+FN)$ e IoU es $TP/(TP+FP+FN)$. Para dos máscaras vacías se asignó Dice e IoU de 1. Si el denominador de la precisión o el recall fue cero se informó 0. Todas las métricas se midieron a $256\times256$.
+
+\newpage
+\section{Resultados}
+\begin{table}[h]
+\centering
+\caption{Métricas en porcentaje. Las cifras de CVC-ClinicDB corresponden a evaluación externa sin ajuste.}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Régimen & Conjunto & Dice & IoU & Precisión & Recall\\
+\midrule
+A & Kvasir-SEG & 44,20 & 31,39 & 33,58 & 72,43\\
+B & Kvasir-SEG & 39,81 & 27,54 & 32,00 & 65,52\\
+C & Kvasir-SEG & 41,34 & 28,80 & 34,02 & 64,73\\
+\midrule
+A & CVC-ClinicDB & 27,97 & 19,09 & 29,48 & 41,33\\
+B & CVC-ClinicDB & 23,49 & 15,60 & 23,10 & 39,35\\
+C & CVC-ClinicDB & 23,73 & 15,72 & 24,24 & 38,76\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cuánto aportaron las cajas}
+En Kvasir-SEG, C ganó 1,53 puntos porcentuales (pp) de Dice y 1,26 pp de IoU frente a B. Las diferencias recuperan el 34,8\,\% de la distancia de B a A en Dice y el 32,6\,\% en IoU. La recuperación se calculó como $(C-B)/(A-B)$. En CVC-ClinicDB el aporte bajó a 0,24 pp de Dice y 0,12 pp de IoU, equivalentes al 5,4\,\% y 3,3\,\% de la distancia, respectivamente. En los dos conjuntos, C ganó precisión frente a B y perdió algo de recall. El resultado es compatible con una mejor delimitación en parte de las imágenes, junto con una menor cobertura agregada de los píxeles anotados. Con una sola ejecución por régimen, esas diferencias pequeñas se interpretan como descriptivas.
+
+\subsection{Brecha entre centros}
+\begin{table}[h]
+\centering
+\caption{Diferencia Kvasir-SEG menos CVC-ClinicDB en puntos porcentuales.}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Régimen & Dice & IoU & Precisión & Recall\\
+\midrule
+A & 16,23 & 12,30 & 4,10 & 31,09\\
+B & 16,32 & 11,94 & 8,91 & 26,17\\
+C & 17,61 & 13,08 & 9,78 & 25,98\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los tres modelos perdieron entre 16,23 y 17,61 pp de Dice al cambiar de centro. La mayor caída de A se produjo en recall, de 72,43\,\% a 41,33\,\%. La precisión también cayó en las tres condiciones, de modo que en el centro externo hubo tanto una menor cobertura del pólipo como una mayor fracción de predicciones de primer plano fuera de la máscara real.
+
+Dos hipótesis son compatibles con las imágenes. Primero, la iluminación, los reflejos especulares y el color del tejido pueden desplazar las señales de contraste aprendidas en Kvasir-SEG. En CVC-ClinicDB se observan predicciones fuera de la referencia sobre regiones brillantes. Segundo, los bordes oscuros y las posiciones laterales del pólipo pueden cambiar el contexto espacial disponible. Al comprimir a una cuadrícula cuadrada, una estructura periférica estrecha también puede perder detalle. Las galerías permiten motivar estas hipótesis. Haría falta un experimento controlado por iluminación, posición y tamaño para estimar la contribución de cada factor.
+
+\newpage
+\section{Análisis cualitativo y discusión}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{../resultados/galeria_CVC-ClinicDB.png}
+\caption{Tres fotogramas de CVC-ClinicDB. Las columnas muestran la imagen, la anotación y las predicciones de A, B y C. Los casos 106 y 122 se seleccionaron por bajo Dice de A. El caso 589 está cerca de su mediana.}
+\end{figure}
+
+\paragraph{Omisión periférica.} En el fotograma 106 la referencia está en el borde derecho. A segmenta pequeñas regiones fuera de la anotación y no recupera ningún píxel de la referencia. El conteo es de 8\,529 falsos negativos, 617 falsos positivos y Dice de 0. B y C cubren algunos fragmentos de la lesión, pero conservan 7\,780 y 7\,555 falsos negativos. El caso 122 muestra una omisión lateral similar.
+
+\paragraph{Sobresegmentación de tejido iluminado.} En el fotograma 589 los tres modelos activan una franja clara en la parte alta. La referencia ocupa una región localizada hacia la derecha. A recupera 1\,277 píxeles de referencia y añade 7\,903 fuera de ella. Su Dice es 0,240. El patrón es compatible con una confusión entre el área iluminada de un pliegue y el pólipo. En Kvasir-SEG, el caso \texttt{cju1egh885m1l0855ci1lt37c} también muestra una predicción de A sobre una zona brillante alejada de la máscara, con 7\,925 falsos positivos y Dice de 0.
+
+\paragraph{Costos de error y transferencia.} Un falso negativo podría omitir el resaltado de una lesión y reducir la utilidad de un sistema de apoyo. Una sucesión de falsos positivos podría distraer al especialista y aumentar la fatiga por alertas. Estas métricas son por píxel o fotograma. La frecuencia de pólipos omitidos, las alarmas por procedimiento y el impacto en la práctica requerirían mediciones propias. Para estudiar una transferencia a hospitales peruanos habría que evaluar secuencias de centros locales, con equipos y condiciones representativos, y contrastar los resultados con anotaciones expertas. La caída observada en CVC-ClinicDB muestra que el rendimiento interno por sí solo resulta insuficiente para estimar el desempeño local.
+
+\paragraph{Alcance.} La supervisión completa produjo el mayor Dice e IoU en ambos dominios. El aporte de las cajas fue parcial y disminuyó en la prueba externa. El protocolo se limitó a una semilla, un esquema de redimensionado, una regla de cajas llenas y un umbral fijo. Las conclusiones corresponden a esas decisiones y a las dos colecciones evaluadas.
+
+\newpage
+\begin{thebibliography}{9}
+\bibitem{unet} O. Ronneberger, P. Fischer y T. Brox. U-Net: Convolutional Networks for Biomedical Image Segmentation. MICCAI, 2015. \url{https://arxiv.org/abs/1505.04597}
+\bibitem{kvasir} D. Jha et al. Kvasir-SEG: A Segmented Polyp Dataset. Multimedia Modeling, 2020. \url{https://doi.org/10.1007/978-3-030-37734-2_37}
+\bibitem{cvc} J. Bernal et al. WM-DOVA maps for accurate polyp highlighting in colonoscopy: Validation vs. saliency maps from physicians. Computerized Medical Imaging and Graphics, 43, 99--111, 2015. \url{https://polyp.grand-challenge.org/CVCClinicDB/}
+\end{thebibliography}
+\end{document}

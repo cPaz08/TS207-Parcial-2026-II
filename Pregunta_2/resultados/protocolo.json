@@ -1,0 +1,9 @@
+{
+  "fuente_cvc": "berkaytrhn/cvc-clinicdb (PNG)",
+  "particiones_sha256": "1d88668c26c19c54d7f51888b142e182a19cbf6000dda18efa94402f293a07be",
+  "umbral_probabilidad": 0.5,
+  "tamano_evaluacion": [
+    256,
+    256
+  ]
+}
