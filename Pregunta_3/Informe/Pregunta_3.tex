@@ -1,0 +1,130 @@
+\documentclass{article}
+\usepackage[preprint,nonatbib]{neurips_2025}
+\usepackage{fontspec,booktabs,hyperref}
+\setmainfont{Times New Roman}
+\hypersetup{hidelinks}
+\renewcommand{\refname}{Referencias}
+\title{Detección de daños en el pavimento entre países con YOLOv8n}
+\author{Carlos Daniel Paz Valdivia\\Universidad Nacional de Ingeniería, FIIS · Posgrado\\TS-207 · Examen parcial 2026-II · Pregunta 3}
+\begin{document}
+\maketitle
+\begin{abstract}
+Se ajustó YOLOv8n con 4\,000 imágenes de Japón e India para detectar cuatro daños del pavimento. El mAP@0,5 fue 38,30\,\% en la prueba interna y 11,38\,\% en Chequia, país excluido del entrenamiento. Una evaluación exploratoria con 50 imágenes de Lima y Callao obtuvo 1,04\,\%. El modelo también se aplicó a una secuencia de 12 fotogramas para generar un inventario por tramo. La segunda anotación de las imágenes peruanas está pendiente.
+\end{abstract}
+
+\section{Problema y datos de origen}
+El objetivo es estimar cuánto rendimiento conserva un detector al aplicarlo a vías de un país distinto de aquellos en los que se entrenó. Se trabaja con cuatro clases de RDD2022 \cite{rdd}, grieta longitudinal (D00), grieta transversal (D10), piel de cocodrilo (D20) y bache (D40). Las anotaciones PASCAL VOC se convirtieron a cajas YOLO mediante las dimensiones originales de cada imagen. Las fotos cuyo XML carecía de instancias de estas cuatro clases se conservaron como fondo, con un archivo de etiqueta vacío.
+
+Se seleccionaron 2\,500 imágenes de Japón y 2\,500 de India. Se usaron únicamente imágenes del conjunto oficial con anotación. En cada país se ordenaron los identificadores, se formaron bloques de 50 y se asignaron bloques completos a las particiones con semilla 42. Este agrupamiento reduce la posibilidad de repartir tomas cercanas y no verifica la identidad de los recorridos. La selección del modelo se hizo en validación. La prueba interna y la prueba en Chequia quedaron reservadas para la evaluación.
+
+\begin{table}[h]
+\centering
+\caption{Distribución efectiva de RDD2022. Fondo indica imágenes sin cajas de las cuatro clases.}
+\begin{tabular}{llrrrrrr}
+\toprule
+País & Partición & Fotos & Fondo & D00 & D10 & D20 & D40\\
+\midrule
+Japón & Entrenamiento & 2\,000 & 482 & 797 & 769 & 1\,161 & 475\\
+India & Entrenamiento & 2\,000 & 1\,177 & 369 & 21 & 499 & 860\\
+Japón & Validación & 250 & 61 & 86 & 97 & 147 & 59\\
+India & Validación & 250 & 141 & 54 & 4 & 67 & 79\\
+Japón & Prueba interna & 250 & 47 & 100 & 90 & 168 & 52\\
+India & Prueba interna & 250 & 149 & 52 & 1 & 63 & 86\\
+Chequia & Prueba externa & 2\,829 & 1\,757 & 988 & 399 & 161 & 197\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La mitad de las imágenes de entrenamiento provino de cada país, aunque la distribución de clases fue desigual. Por ejemplo, India aportó 21 cajas D10 y Japón 769. Se incluyeron 1\,659 imágenes de fondo en el ajuste, el 41,48\,\% del conjunto de entrenamiento. Este porcentaje describe ausencia de cajas de las clases objetivo en el XML.
+
+\newpage
+\section{Ajuste del detector y evaluación entre países}
+Se partió de los pesos preentrenados \texttt{yolov8n.pt} de Ultralytics \cite{ultralytics}. El ajuste se ejecutó en GPU de Colab durante 30 épocas, con entrada de $640\times640$, lote 16 y semilla 42. Los aumentos configurados fueron volteo horizontal (0,5), variación HSV (0,015, 0,7 y 0,4), traslación (0,1), escala (0,5) y mosaico, desactivado durante las últimas diez épocas. En la época 30 se registró en validación 36,69\,\% de mAP@0,5 y 15,14\,\% de mAP@0,5:0,95. Para las pruebas se reutilizó el mismo \texttt{best.pt}, junto con los mismos parámetros de evaluación, entre ellos entrada de 640 píxeles y umbral de confianza de 0,001.
+
+El AP integra la curva precisión--sensibilidad de una clase. Se reporta a IoU 0,50 y promediado sobre los diez umbrales de 0,50 a 0,95. El IoU es el área de intersección de las cajas dividida entre su unión. La fila global promedia las cuatro clases. La brecha se calcula restando el resultado interno al externo y se expresa en puntos porcentuales.
+
+\begin{table}[h]
+\centering
+\caption{Rendimiento por clase en Japón e India y en Chequia. Los AP se expresan en porcentaje.}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Prueba interna} & \multicolumn{2}{c}{Chequia} & \multicolumn{2}{c}{Brecha (pp)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Clase & AP50 & AP50:95 & AP50 & AP50:95 & AP50 & AP50:95\\
+\midrule
+D00 & 37,55 & 14,99 & 20,62 & 7,20 & $-16,94$ & $-7,79$\\
+D10 & 25,21 & 9,07 & 11,24 & 3,39 & $-13,96$ & $-5,68$\\
+D20 & 52,43 & 27,01 & 10,65 & 3,78 & $-41,77$ & $-23,23$\\
+D40 & 38,01 & 16,09 & 3,00 & 0,69 & $-35,01$ & $-15,40$\\
+\midrule
+Global & 38,30 & 16,79 & 11,38 & 3,77 & $-26,92$ & $-13,02$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+D20 pasó de ser la clase con mayor AP50 interno a perder 41,77 puntos en Chequia, la mayor brecha observada. El AP50 de D40 quedó en 3,00\,\%. Dos hipótesis pueden explicar parte de la caída. Primero, el punto de vista y el encuadre de la cámara pueden cambiar el tamaño aparente de las lesiones. Japón y Chequia comparten la resolución nominal indicada por RDD2022, de modo que la comparación también requiere examinar la escala del daño dentro de la imagen. Segundo, la textura del pavimento y los criterios de anotación pueden cambiar dónde se traza la frontera entre grietas aisladas y una red D20, o entre un parche y un bache. Distinguir esas causas requeriría una revisión controlada de muestras de ambos dominios.
+
+La brecha entre AP50 y AP50:95 ya aparece en origen. Las cajas largas y estrechas de las grietas son sensibles a desplazamientos pequeños en su eje corto. Por ejemplo, para dos cajas del mismo largo y de diez píxeles de ancho, desplazar una tres píxeles en esa dirección reduce el IoU a $7/13\approx0{,}54$. La detección pasaría a IoU 0,50 y fallaría a IoU 0,75, aunque ambas cajas apunten a la misma grieta. La geometría irregular y los extremos ambiguos también dificultan reproducir el tamaño exacto de la caja.
+
+\newpage
+\section{Evaluación exploratoria en Lima y Callao}
+Se seleccionaron 50 imágenes viales geolocalizadas de KartaView \cite{karta}. El estudiante las anotó manualmente en CVAT con la misma taxonomía que RDD2022. Las cajas giradas se transformaron al rectángulo alineado con los ejes que las contiene para poder evaluarlas con YOLO de detección. Se obtuvieron 41 instancias anotadas en 16 fotos. Las otras 34 quedaron sin cajas en esta ronda. Ninguna imagen peruana se utilizó para ajustar el modelo.
+
+Las imágenes provienen de terceros. El enunciado solicita capturas propias con celular. Por ello, se presenta esta prueba como exploratoria y su aceptación como conjunto peruano del examen queda sujeta al docente. La selección geográfica y visual tampoco constituye una muestra representativa de toda la red vial de Lima y Callao. Las tomas cercanas dentro de un mismo recorrido pueden estar correlacionadas.
+
+\begin{table}[h]
+\centering
+\caption{Evaluación peruana de la primera ronda. Los AP se expresan en porcentaje.}
+\begin{tabular}{lrrr}
+\toprule
+Clase & Instancias de referencia & AP50 & AP50:95\\
+\midrule
+D00 & 20 & 2,33 & 0,79\\
+D10 & 15 & 0,73 & 0,15\\
+D20 & 5 & 1,08 & 0,11\\
+D40 & 1 & 0,00 & 0,00\\
+\midrule
+Global & 41 & 1,04 & 0,26\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El mAP50 cayó 37,26 puntos frente a la prueba interna. La diferencia combina posibles efectos del cambio de dominio, la selección de imágenes y el criterio de anotación. La conversión de un rectángulo girado puede incluir más fondo en una grieta diagonal, lo que también puede influir en el IoU medido. D40 tuvo una única instancia de referencia. El AP de 0,00\,\% describe esta muestra y ofrece evidencia insuficiente para estimar el rendimiento sobre baches en la ciudad.
+
+\subsection{Concordancia intra-anotador}
+\textbf{Pendiente.} Se volverán a anotar las mismas 20 imágenes a ciegas, con un intervalo mínimo de siete días desde la primera ronda. Se conservará la primera anotación por separado y se aplicará la misma política de cajas en ambas rondas. El cuaderno 04 empareja cajas de la misma clase mediante IoU mínimo de 0,50, con un máximo de un emparejamiento por caja. Se reportarán, por clase, los conteos de ambas rondas, las coincidencias, el IoU medio de los pares y el F1 de concordancia de instancias, $2M/(n_1+n_2)$, donde $M$ son los pares encontrados y $n_1,n_2$ los conteos de cajas de cada ronda. Los resultados de la primera ronda ya permiten calcular AP frente a esas etiquetas.
+
+\newpage
+\section{Inventario vial y costos de error}
+Se tomaron 12 imágenes consecutivas de la secuencia 1175625 de KartaView, desde el índice 27 hasta el 38. Se reprodujeron a dos fotogramas por segundo para ejecutar la demostración. El intervalo temporal indicado en la tabla describe la reproducción del clip. La corrida guardada procesó los 12 fotogramas en un solo bloque. El detector se aplicó a 640 píxeles con un umbral de confianza de 0,25.
+
+Por bloque se contabilizaron detecciones de cada clase. La densidad se expresó como el número de detecciones por cada 100 fotogramas y la fracción afectada como el número de fotogramas con alguna detección dividido por el total. La prioridad se asignó como alta ante cualquier detección D40, media si al menos un 20\,\% de fotogramas presentó alguna detección en ausencia de D40 y baja en los demás casos.
+
+\begin{table}[h]
+\centering
+\caption{Reporte del inventario para la corrida guardada. La densidad se expresa por cada 100 fotogramas.}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrrrrrl}
+\toprule
+Bloque & Tiempo (s) & Fotos & D00 & D10 & D20 & D40 & Densidad & Afectados & Prioridad\\
+\midrule
+1 & 0--6 & 12 & 0 & 0 & 6 & 0 & 50,0 & 33,3\,\% & Media\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Las seis predicciones D20 se concentraron en cuatro fotogramas y sus confianzas fueron de 0,31 a 0,64. Son conteos de detecciones. Un mismo daño puede aparecer en varias imágenes, y el campo visual de algunas cajas es amplio. Sin una revisión manual del clip, el resultado demuestra la agregación y la regla de prioridad, pero no acredita seis daños distintos ni mide densidad por distancia vial.
+
+\paragraph{Costo de error y cobertura.}
+Omitir un bache puede retrasar una intervención y aumentar el riesgo para motociclistas y mototaxis. Una falsa alarma puede movilizar una cuadrilla y restar tiempo a reparaciones verificadas. En esta demostración las prioridades sirven para ordenar una revisión posterior. El umbral de confianza y la regla para elevar la prioridad necesitarían validación con recorridos anotados antes de usarse para asignar recursos. Si las únicas observaciones provienen de vehículos equipados, las calles por las que circulan con mayor frecuencia recibirán más observaciones, mientras que las vías secundarias o difíciles de recorrer pueden quedar subrepresentadas en el inventario.
+
+\paragraph{Archivos del experimento.}
+Los cuadernos 01 a 05 conservan el orden de preparación, entrenamiento, evaluación interna y externa, evaluación peruana e inventario. En Drive se encuentran \texttt{resumen\_datos.csv}, \texttt{best.pt}, \texttt{results.csv}, \texttt{metricas\_dominios.csv}, \texttt{brecha\_pp.csv}, \texttt{metricas\_peru.csv}, \texttt{reporte\_tramos.csv} y \texttt{detecciones.csv}.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{rdd} D. Arya, H. Maeda, S. K. Ghosh, D. Toshniwal e Y. Sekimoto. RDD2022: A multi-national image dataset for automatic road damage detection. \textit{Geoscience Data Journal}, 11(4), 846--862, 2024. \href{https://doi.org/10.1002/gdj3.260}{doi:10.1002/gdj3.260}. Datos en \href{https://doi.org/10.6084/m9.figshare.21431547.v1}{Figshare}.
+\bibitem{ultralytics} Ultralytics. \href{https://docs.ultralytics.com/models/yolov8/}{YOLOv8} y \href{https://docs.ultralytics.com/modes/val/}{modo de validación}.
+\bibitem{karta} KartaView y sus colaboradores. Secuencias viales \href{https://kartaview.org/details/1175625/27}{1175625}, \href{https://kartaview.org/details/978191/0}{978191} y \href{https://kartaview.org/details/995071/0}{995071}. El archivo \texttt{fuentes.csv} identifica las tomas seleccionadas.
+\end{thebibliography}
+\end{document}

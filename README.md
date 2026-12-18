@@ -23,3 +23,11 @@ Para comprobar las cifras del informe sin descargar las imágenes, ejecute `pyth
 La U-Net con supervisión completa obtuvo un Dice de 44,20 % en Kvasir-SEG y 27,97 % en CVC-ClinicDB. La supervisión con cajas mejoró el Dice frente al régimen de 160 máscaras reales en 1,53 puntos porcentuales en Kvasir-SEG y 0,24 en CVC-ClinicDB.
 
 Con el [entorno de la pregunta 2](Pregunta_2/requirements.txt) instalado, ejecuta `python Pregunta_2/run.py --kvasir /ruta/Kvasir-SEG.zip` desde la raíz. Para cotejar las cifras guardadas, ejecuta `python Pregunta_2/verificar.py`.
+
+## Pregunta 3 · Detección de daños en el pavimento
+
+[Informe en PDF](Pregunta_3/Informe/Pregunta_3.pdf) · [Cuadernos y protocolo](Pregunta_3/README.md) · [Resultados](Pregunta_3/resultados)
+
+YOLOv8n obtuvo un mAP@0,5 de 38,30 % en la prueba interna, 11,38 % en Chequia y 1,04 % en la prueba exploratoria de Lima y Callao. La concordancia intra-anotador está pendiente.
+
+[Informe consolidado de las tres preguntas](Informe_TS207_Parcial_2026-II.pdf)

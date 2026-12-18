@@ -1,0 +1,9 @@
+pais,split,imagenes,fondo,D00,D10,D20,D40
+Czech,chequia,2829,1757,988,399,161,197
+India,interna,250,149,52,1,63,86
+India,train,2000,1177,369,21,499,860
+India,val,250,141,54,4,67,79
+Japan,interna,250,47,100,90,168,52
+Japan,train,2000,482,797,769,1161,475
+Japan,val,250,61,86,97,147,59
+United_States,respaldo_eeuu,4805,0,6750,3295,834,135
