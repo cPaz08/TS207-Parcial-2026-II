@@ -31,3 +31,13 @@ Con el [entorno de la pregunta 2](Pregunta_2/requirements.txt) instalado, ejecut
 YOLOv8n obtuvo un mAP@0,5 de 38,30 % en la prueba interna, 11,38 % en Chequia y 1,04 % en la prueba exploratoria de Lima y Callao. La concordancia intra-anotador está pendiente.
 
 [Informe consolidado de las tres preguntas](Informe_TS207_Parcial_2026-II.pdf)
+
+## Cuadernos de Google Colab con resultados
+
+Las copias de Drive conservan las salidas guardadas. Para revisarlas sin repetir el entrenamiento, abre los archivos en orden numérico dentro de cada carpeta.
+
+- [Pregunta 1 · Clasificación y cambio de dominio](Pregunta_1/Cuadernos_ejecutados) (9 cuadernos)
+- [Pregunta 2 · Segmentación de pólipos](Pregunta_2/Cuadernos_ejecutados) (5 cuadernos)
+- [Pregunta 3 · Detección de daños viales](Pregunta_3/Cuadernos_ejecutados) (5 cuadernos)
+
+En la pregunta 1, los cuadernos 01 y 03 conservan salidas con algunos contadores de ejecución vacíos. El 03 muestra el entrenamiento y la selección del modelo, pero su última celda de empaquetado no tiene salida ni contador guardado.
